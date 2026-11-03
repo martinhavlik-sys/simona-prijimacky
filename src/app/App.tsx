@@ -1,0 +1,75 @@
+import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { useApp } from './AppContext';
+import { IconBook, IconChart, IconClock, IconHome, IconMore } from '../components/Icons';
+import { UpdateBanner, OfflinePill } from '../components/UpdateBanner';
+import { HomePage } from '../pages/HomePage';
+import { PracticePage } from '../pages/PracticePage';
+import { SubjectPage } from '../pages/SubjectPage';
+import { QuizPage } from '../pages/QuizPage';
+import { ResultPage } from '../pages/ResultPage';
+import { SimulationPage } from '../pages/SimulationPage';
+import { ReviewPage } from '../pages/ReviewPage';
+import { StarredPage } from '../pages/StarredPage';
+import { StatsPage } from '../pages/StatsPage';
+import { SettingsPage } from '../pages/SettingsPage';
+import { OnboardingPage } from '../pages/OnboardingPage';
+import { HistoryPage } from '../pages/HistoryPage';
+
+const TABS = [
+  { to: '/', label: 'Domov', icon: IconHome, end: true },
+  { to: '/precvicovat', label: 'Precvičovať', icon: IconBook },
+  { to: '/simulacia', label: 'Simulácia', icon: IconClock },
+  { to: '/statistiky', label: 'Štatistiky', icon: IconChart },
+  { to: '/nastavenia', label: 'Viac', icon: IconMore },
+];
+
+export function App() {
+  const { ready, error, settings } = useApp();
+  const location = useLocation();
+  const inQuiz = location.pathname.startsWith('/test/');
+
+  if (!ready) return <div className="main center muted" style={{ paddingTop: 80 }}>Načítavam…</div>;
+  if (error) {
+    return (
+      <div className="main">
+        <div className="card warn"><h2>Úložisko nie je dostupné</h2><p>{error}</p></div>
+      </div>
+    );
+  }
+  if (!settings.onboarded) return <OnboardingPage />;
+
+  return (
+    <div className="app">
+      <OfflinePill />
+      <main className={`main ${inQuiz ? 'focus' : ''}`}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/precvicovat" element={<PracticePage />} />
+          <Route path="/precvicovat/:subjectId" element={<SubjectPage />} />
+          <Route path="/simulacia" element={<SimulationPage />} />
+          <Route path="/opakovanie" element={<ReviewPage />} />
+          <Route path="/oznacene" element={<StarredPage />} />
+          <Route path="/statistiky" element={<StatsPage />} />
+          <Route path="/historia" element={<HistoryPage />} />
+          <Route path="/nastavenia" element={<SettingsPage />} />
+          <Route path="/test/:sessionId" element={<QuizPage />} />
+          <Route path="/vysledok/:sessionId" element={<ResultPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      {!inQuiz && (
+        <nav className="tabbar" aria-label="Hlavná navigácia">
+          <div className="tabbar-inner">
+            {TABS.map((t) => (
+              <NavLink key={t.to} to={t.to} end={t.end} className={({ isActive }) => `tab ${isActive ? 'active' : ''}`}>
+                <t.icon aria-hidden="true" />
+                <span>{t.label}</span>
+              </NavLink>
+            ))}
+          </div>
+        </nav>
+      )}
+      <UpdateBanner />
+    </div>
+  );
+}
