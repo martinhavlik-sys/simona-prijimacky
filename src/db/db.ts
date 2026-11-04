@@ -11,7 +11,8 @@ import type { SubjectId } from '../data/types';
 export const DB_NAME = 'simona';
 export const DB_VERSION = 1;
 
-export type SessionMode = 'training' | 'daily' | 'simulation' | 'review' | 'starred';
+/** 'unverified' = režim neoverených otázok – nezapočítava sa do pripravenosti ani opakovania */
+export type SessionMode = 'training' | 'daily' | 'simulation' | 'review' | 'starred' | 'unverified';
 
 export type SessionAnswer = {
   given: string[];
@@ -78,6 +79,8 @@ export type Settings = {
   createdAt: number;
   /** otázky, pri ktorých žiačka/rodič nahlásil možnú chybu (na kontrolu učiteľom) */
   reportedQuestions: { questionId: string; note: string; at: number }[];
+  /** vzhľad: svetlý (predvolený), tmavý alebo podľa systému */
+  theme: 'light' | 'dark' | 'system';
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -88,6 +91,7 @@ export const DEFAULT_SETTINGS: Settings = {
   lastBackupAt: null,
   createdAt: 0,
   reportedQuestions: [],
+  theme: 'light',
 };
 
 export interface SimonaDB extends DBSchema {

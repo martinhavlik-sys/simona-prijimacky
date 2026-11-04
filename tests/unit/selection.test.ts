@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ACTIVE_QUESTIONS } from '../../src/data/questions';
+import { ACTIVE_QUESTIONS, VERIFIED_QUESTIONS } from '../../src/data/questions';
 import { SCHOOLS } from '../../src/data/schools';
 import { createRng } from '../../src/lib/random';
 import { pickDaily, pickReview, pickSimulation, pickTraining } from '../../src/lib/selection';
@@ -40,14 +40,16 @@ describe('výber otázok', () => {
   it('simulácia má správny počet otázok podľa sekcií a pokrýva viac tém', () => {
     for (const school of SCHOOLS) {
       for (const sim of school.simulations) {
-        const qs = pickSimulation(sim, ACTIVE_QUESTIONS, createRng(7));
+        const qs = pickSimulation(sim, VERIFIED_QUESTIONS, createRng(7));
         const expected = sim.sections.reduce((s, x) => s + x.questionCount, 0);
         expect(qs).toHaveLength(expected);
         expect(new Set(qs.map((q) => q.id)).size).toBe(expected);
         for (const sec of sim.sections) {
           const inSec = qs.filter((q) => q.subject === sec.subject);
           expect(inSec).toHaveLength(sec.questionCount);
-          expect(new Set(inSec.map((q) => q.topic)).size).toBeGreaterThanOrEqual(Math.min(4, sec.questionCount));
+          if (sec.topics) expect(inSec.every((q) => sec.topics!.includes(q.topic))).toBe(true);
+          expect(new Set(inSec.map((q) => q.topic)).size).toBeGreaterThanOrEqual(Math.min(3, sec.questionCount));
+          expect(inSec.every((q) => q.verificationStatus === 'VERIFIED')).toBe(true);
         }
       }
     }

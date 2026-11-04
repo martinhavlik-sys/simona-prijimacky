@@ -69,7 +69,13 @@ export function q(input: QInput): Question {
     difficulty: input.d,
     sourceType: input.src ?? 'generated',
     curriculumRef: input.ref,
-    verified: false,
+    // pôvod a overenie dopĺňa index.ts z auditu (src/data/questions/audit.json)
+    origin: 'general-practice',
+    verificationStatus: 'UNVERIFIED',
+    verificationMethod: 'none',
+    evidence: [],
+    auditNotes: [],
+    teacherReviewed: false,
     status: input.status ?? 'active',
     tags: input.tags ?? [],
   };

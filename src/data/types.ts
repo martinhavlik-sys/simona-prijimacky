@@ -44,16 +44,52 @@ export type Question = {
   caseSensitive?: boolean;
   explanation: string;
   difficulty: 1 | 2 | 3;
+  /** pôvod znenia: official = autentická otázka zo skúšky, adapted = upravená, generated = vytvorená */
   sourceType: SourceType;
+  /** kategória otázky (autentická / originálna podľa oficiálnych okruhov / všeobecná cvičná) */
+  origin: QuestionOrigin;
+  /** pri autentických otázkach: škola a rok skúšky */
   sourceSchool?: string;
-  sourceYear?: number;
+  /** hlavný zdroj, ktorý podporuje správnosť odpovede (z auditu) */
+  sourceTitle?: string;
   sourceUrl?: string;
-  /** dohľadateľný zdroj učiva (napr. ŠVP / iŠVP, ročník, tematický celok) */
+  sourcePublisher?: string;
+  sourceYear?: number;
+  sourceSection?: string;
+  /** stav odborného overenia podľa zdroja (nie kontrola učiteľom) */
+  verificationStatus: VerificationStatus;
+  verificationMethod: string;
+  verifiedAt?: string;
+  /** všetky citované zdroje a poznámky auditu */
+  evidence: Evidence[];
+  auditNotes: string[];
+  /** dohľadateľný zdroj učiva (ŠVP, ročník, tematický celok, špecifikácia testu) */
   curriculumRef: string;
-  /** odborne overené človekom (učiteľ). Automatická validácia NIE JE odborné overenie. */
-  verified: boolean;
+  /** skontrolované kvalifikovaným učiteľom (odlišné od overenia podľa zdroja) */
+  teacherReviewed: boolean;
   status: QuestionStatus;
   tags: string[];
+};
+
+/**
+ * VERIFIED – správnosť odpovede podporená citátom z dôveryhodného zdroja alebo nezávislým výpočtom
+ * PARTIALLY_VERIFIED – zdroj potvrdzuje len časť odpovede/vysvetlenia
+ * UNVERIFIED – nedostatočne overené
+ * REJECTED – chybné alebo nejednoznačné (vyradené)
+ */
+export type VerificationStatus = 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'UNVERIFIED' | 'REJECTED';
+
+export type QuestionOrigin = 'authentic' | 'curriculum-original' | 'general-practice';
+
+export type Evidence = {
+  title: string;
+  url?: string;
+  publisher: string;
+  year?: number;
+  /** presný citát zo zdroja, ktorý podporuje odpoveď */
+  quote?: string;
+  /** metóda: source-quote | independent-calculation | task-derivation | specification */
+  method: string;
 };
 
 export type Subject = {
@@ -76,11 +112,21 @@ export type SimulationSection = {
 export type SimulationConfig = {
   id: string;
   name: string;
-  /** true iba ak parametre zodpovedajú overeným oficiálnym kritériám */
+  /** true iba ak počet úloh, čas aj bodovanie zodpovedajú overenému oficiálnemu dokumentu */
   official: boolean;
   timeLimitMinutes: number;
   sections: SimulationSection[];
   note: string;
+};
+
+export type SourceDoc = {
+  label: string;
+  url: string;
+  /** školský rok, pre ktorý dokument platí */
+  year: string;
+  retrievedAt: string;
+  status: 'downloaded' | 'search-snippet-only' | 'blocked';
+  note?: string;
 };
 
 export type School = {
@@ -90,13 +136,19 @@ export type School = {
   address: string;
   website: string;
   programs: string[];
-  /** predmety prijímacej skúšky podľa dostupných informácií */
+  /** predmety, ktoré aplikácia na prípravu ponúka (vrátane Testovania 9, ak sa započítava) */
   examSubjects: SubjectId[];
   /** stav overenia kritérií */
   criteriaStatus: 'verified' | 'partially-verified' | 'unverified';
+  /** školský rok, z ktorého pochádzajú použité kritériá */
+  criteriaYear: string;
   criteriaNote: string;
-  criteriaSources: { label: string; url: string }[];
+  /** kľúčové fakty z oficiálnych kritérií (s uvedením roka) */
+  keyFacts: string[];
+  /** predmety skúšky, ktoré aplikácia zatiaľ neobsahuje */
+  missingSubjects?: string[];
+  criteriaSources: SourceDoc[];
   simulations: SimulationConfig[];
-  /** odporúčané témy (ID tém), na ktoré sa zameria denný tréning */
+  /** témy, ktoré pokrýva skúška – z nich sa skladá simulácia a denný tréning */
   focusTopics?: string[];
 };

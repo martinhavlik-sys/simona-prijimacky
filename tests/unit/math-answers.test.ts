@@ -101,3 +101,67 @@ describe('číselné výsledky', () => {
     expect(uncovered.sort()).toEqual(['mat-rovina-011', 'mat-stat-003', 'mat-tel-009'].sort());
   });
 });
+
+/** Uzavreté matematické úlohy a faktické úlohy – správna možnosť sa porovná s nezávisle vypočítanou hodnotou. */
+const frac = (n: number, d: number) => {
+  const g = (a: number, b: number): number => (b ? g(b, a % b) : a);
+  const k = g(n, d);
+  return `${n / k}/${d / k}`;
+};
+const EXPECTED_OPTION: Record<string, string> = {
+  'mat-cis-001': frac(3 * 6 + 1 * 4, 24), // 3/4 + 1/6 = 22/24 = 11/12
+  'mat-cis-005': String([126, 132, 140, 124].find((n) => n % 3 === 0 && n % 4 === 0)),
+  'mat-cis-010': frac(75, 100),
+  'mat-cis-011': '−2',
+  'mat-perc-005': 'o 4 % nižšia', // 100·1,2·0,8 = 96
+  'mat-perc-010': 'áno, získala 70 %', // 42/60 = 0,7
+  'mat-pom-001': `${(60 / 5) * 2} a ${(60 / 5) * 3}`,
+  'mat-pom-006': '3 : 4',
+  'mat-pom-008': '1 : 50 000', // 300000/6
+  'mat-vyr-003': 'a² + 6a + 9',
+  'mat-vyr-004': 'x + 5',
+  'mat-vyr-005': '10⁵',
+  'mat-vyr-007': '3(2x + 3)',
+  'mat-vyr-008': 'x² − 4',
+  'mat-vyr-010': '3,4 · 10⁶',
+  'mat-vyr-012': '8x³',
+  'mat-stat-004': frac(3, 6),
+  'mat-stat-006': frac(3, 8),
+  'mat-stat-010': frac(15, 25),
+  'mat-tel-010': 'zväčší sa 8-krát', // (2a)^3 = 8a^3
+  'jaz-log-007': ['pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota', 'nedeľa'][(2 + 10) % 7],
+};
+const EXPECTED_TEXT: Record<string, string> = {
+  'jaz-log-005': String.fromCharCode('G'.charCodeAt(0) + 2),
+  'jaz-log-009': 'LES'.split('').map((c) => String.fromCharCode(c.charCodeAt(0) + 1)).join(''),
+  'mat-stat-003': '3',
+  'mat-tel-009': '12',
+  'mat-rovina-011': '4',
+};
+
+describe('uzavreté úlohy – nezávislý výpočet', () => {
+  for (const [id, text] of Object.entries(EXPECTED_OPTION)) {
+    it(id, () => {
+      const q = QUESTION_BY_ID.get(id)!;
+      const correct = q.options!.find((o) => o.id === q.correctAnswers[0])!;
+      expect(correct.text).toBe(text);
+    });
+  }
+  for (const [id, text] of Object.entries(EXPECTED_TEXT)) {
+    it(id, () => expect(QUESTION_BY_ID.get(id)!.correctAnswers[0]).toBe(text));
+  }
+  it('modus a vyčíslenia', () => {
+    const data = [2, 3, 3, 5, 3, 2];
+    const counts = new Map<number, number>();
+    for (const x of data) counts.set(x, (counts.get(x) ?? 0) + 1);
+    expect([...counts.entries()].sort((a, b) => b[1] - a[1])[0][0]).toBe(3);
+  });
+});
+
+describe('prvočísla (mat-cis-008)', () => {
+  it('správne sú práve prvočísla', () => {
+    const q = QUESTION_BY_ID.get('mat-cis-008')!;
+    const isPrime = (n: number) => n > 1 && [...Array(n).keys()].slice(2).every((d) => n % d !== 0);
+    for (const o of q.options!) expect(q.correctAnswers.includes(o.id)).toBe(isPrime(Number(o.text)));
+  });
+});

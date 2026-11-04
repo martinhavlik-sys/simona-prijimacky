@@ -13,7 +13,9 @@
     "test:watch": "vitest",
     "validate:questions": "vitest run tests/unit/questions.test.ts",
     "e2e": "node tests/e2e/run-e2e.mjs",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "audit:fetch": "node scripts/audit-fetch.mjs",
+    "audit:build": "AUDIT_BUILD=1 vitest run tests/unit/audit-build.test.ts"
   },
   "dependencies": {
     "idb": "^8.0.4",

@@ -1,0 +1,406 @@
+# Evidencia auditu otázok. Formát:
+#   qid|STAV|zdroj|citát zo zdroja (presný text, kontroluje scripts/audit-check.mjs)
+#   qid|NOTE|poznámka audítora
+#   qid|FIX|popis opravy (oprava je urobená priamo v dátach otázky)
+# STAV: V = VERIFIED, P = PARTIALLY_VERIFIED, U = UNVERIFIED, R = REJECTED
+# Metódy bez externého citátu: zdroj CALC (nezávislý výpočet v tests/unit), TEXT (odpoveď vyplýva z ukážky/zadania), SPEC (súlad so špecifikáciou)
+bio-bunka-002|V|ap-3-2|is the "energy transformer" of the cell
+bio-bunka-003|V|bi-4-3|The plant cell has a cell wall, chloroplasts, plastids, and a central vacuole—structures not in animal cells
+bio-bunka-004|V|bi-4-2|We classify only the predominantly single-celled organisms Bacteria and Archaea as prokaryotes
+bio-bunka-005|V|ap-3-2|ribosomes, which are sites of protein synthesis
+bio-bunka-008|V|ap-4-1|refers to the sheets of cells that cover exterior surfaces of the body, line internal cavities and passageways
+bio-bunka-009|V|bi-11-1|Meiosis is the nuclear division that forms haploid cells from diploid cells
+bio-bunka-010|V|ap-3-1|This structure causes the membrane to be selectively permeable
+bio-bunka-011|V|bi-24-1|Their cell walls are composed of chitin
+bio-opora-002|V|ap-7-3|In the neck, there are seven cervical vertebrae
+bio-opora-003|V|ap-6-4|On the diaphyseal side, cartilage is ossified, and the diaphysis grows in length
+bio-opora-004|V|ap-6-3|red marrow, protected by the trabeculae, where hematopoiesis occurs
+bio-opora-005|V|ap-11-5|The biceps brachii, brachialis, and brachioradialis flex the forearm
+bio-opora-009|V|ap-7-4|It consists of the 12 pairs of ribs
+bio-opora-010|V|ap-8-1|The pectoral girdle consists of the clavicle and the scapula
+bio-opora-011|V|ap-9-4|The hip and shoulder joints are the only ball-and-socket joints of the body
+bio-opora-015|V|ap-8-3|The bony pelvis is the entire structure formed by the two hip bones, the sacrum, and, attached inferiorly to the sacrum, the coccyx
+bio-opora-015|FIX|Vysvetlenie doplnené o kostrč (zdroj uvádza aj kostrč).
+bio-opora-017|V|ap-11-6|calcaneal tendon (Achilles tendon), a strong tendon that inserts into the calcaneal bone
+bio-bunka-001|V|ap-3-3|The nucleus is generally considered the control center of the cell because it stores all of the genetic instructions
+bio-bunka-007|V|CALC|celkové zväčšenie = okulár × objektív; prepočet v tests/unit/math-answers.test.ts
+bio-bunka-009|V|ap-3-5|Because a human cell has 46 chromosomes
+bio-bunka-009|NOTE|Meióza tvorí haploidné bunky (bi-11-1) – polovica zo 46 je 23.
+bio-bunka-012|V|ap-4-3|Two major forms of supportive connective tissue, cartilage and bone
+bio-bunka-012|V|ap-4-3|Cartilage Hyaline Fibrocartilage Elastic Bone Blood Lymph
+bio-opora-001|V|ap-8-4|It is the longest and strongest bone of the body
+bio-opora-008|V|ap-6-6|calcium carbonate, which form the hydroxyapatite crystals that give bone its hardness
+bio-opora-012|V|ap-9-2|A suture is the narrow fibrous joint found between most bones of the skull
+bio-opora-013|P|ap-7-3|lordosis (an excessive anterior curvature of the lumbar region)
+bio-opora-013|NOTE|Zdroj potvrdzuje lordózu driekovej chrbtice a sekundárne zakrivenia krčné a driekové; smer krčného zakrivenia nie je v citáte výslovne.
+bio-opora-016|V|ap-10-8|is present in the walls of hollow organs like the urinary bladder, uterus, stomach, intestines, and in the walls of passageways, such as the arteries and veins
+bio-bunka-006|P|ap-1-2|six levels of organization
+bio-bunka-006|NOTE|Zdroj uvádza úrovne organizácie (bunka – tkanivo – orgán – orgánová sústava – organizmus); citát potvrdzuje existenciu úrovní, poradie je v obrázku 1.3.
+bio-opora-005|V|ap-11-5|The extensors are the triceps brachii and anconeus
+bio-opora-006|V|ap-10-7|Although cardiac muscle cannot be consciously controlled
+bio-opora-006|V|ap-10-1|striated muscle (skeletal and cardiac)
+bio-obeh-001|V|ap-18-3|Each iron ion in the heme can bind to one oxygen molecule
+bio-obeh-002|V|ap-18-4|Platelets are critical to hemostasis, the stoppage of blood loss following damage to a vessel
+bio-obeh-003|V|ap-18-3|it extrudes its nucleus and most of its other organelles
+bio-obeh-003|V|ap-18-3|Erythrocytes are biconcave disks
+bio-obeh-004|V|ap-19-1|the left ventricle, which in turn pumps oxygenated blood into the aorta
+bio-obeh-005|V|ap-19-1|The right ventricle pumps deoxygenated blood into the pu
+bio-obeh-006|V|ap-19-1|The pulmonary circuit transports blood to and from the lungs, where it picks up oxygen
+bio-obeh-006|V|ap-19-1|conduct blood into the left atrium
+bio-obeh-007|V|ap-20-1|A vein is a blood vessel that conducts blood toward the heart
+bio-obeh-008|V|ap-20-1|tiny capillaries, where nutrients and wastes are exchanged
+bio-obeh-009|V|ap-19-1|tricuspid valve on the right as well as the mitral valve on the left
+bio-obeh-009|NOTE|Mitrálna chlopňa = dvojcípa (bicuspid).
+bio-obeh-010|V|ap-19-1|the muscle of the left ventricle is much thicker and better developed than that of the right ventricle
+bio-obeh-011|V|ap-18-1|Adult males typically average about 5 to 6 liters of blood. Females average 4–5 liters
+bio-obeh-013|V|ap-20-2|120/80 is a normal adult blood pressure
+bio-obeh-014|V|ap-19-1|Coronary arteries supply blood to the myocardium
+bio-obeh-016|V|ap-18-4|is a major component of the body's defenses against disease
+bio-obeh-017|V|ap-21-4|Artificially acquired active immunity involves the use of vaccines
+bio-obeh-018|V|ap-18-3|insufficient numbers of RBCs and results in one of several forms of anemia
+bio-obeh-019|V|ap-19-4|For an adult, normal resting HR will be in the range of 60–100 bpm
+bio-obeh-019|FIX|Možnosť „60–80“ zmenená na „60–100 úderov za minútu“ podľa zdroja; vysvetlenie upravené.
+bio-obeh-020|V|ap-19-1|the superior vena cava and the inferior vena cava , which return blood to the right atrium
+bio-obeh-021|V|ap-21-1|carries excess fluids to the bloodstream and filters pathogens from the blood
+bio-obeh-012|V|ap-18-6|People with neither A nor B antigens are designated blood type O
+bio-obeh-022|V|ap-18-1|the plasma, the fluid portion of the blood
+bio-dych-004|V|ap-22-3|When the diaphragm contracts, it moves inferiorly toward the abdominal cavity
+bio-dych-005|V|ap-22-1|move the vocal cords to produce speech
+bio-dych-006|V|ap-22-2|The right lung consists of three lobes: the superior, middle, and inferior lobes. The left lung consists of two lobes
+bio-dych-008|P|ap-22-4|Oxygen (O 2 ) 20.9
+bio-dych-008|NOTE|Zdroj potvrdzuje ~21 % O2 v atmosférickom vzduchu; hodnotu ~16 % vo vydychovanom vzduchu citát nepotvrdzuje.
+bio-dych-009|V|ap-22-3|Describe the respiratory centers of the medulla oblongata
+bio-dych-011|V|ap-22-3|the normal respiratory rate is similar to that of adults, 12 to 18 breaths per minute
+bio-dych-011|NOTE|Možnosť 12–20 obsahuje rozsah zo zdroja (12–18); ostatné možnosti sú jednoznačne mimo.
+bio-opora-007|V|ap-10-2|skeletal muscles that work with tendons to pull on bones
+bio-dych-001|P|ap-22-1|Bronchioles lead to alveolar sacs in the respiratory zone
+bio-dych-001|NOTE|Úplné poradie dýchacích ciest je v kapitole 22.1 opísané po častiach; citát potvrdzuje iba záver cesty.
+bio-dych-007|V|ap-22-2|The pleurae consist of two layers. The visceral pleura
+bio-dych-009|V|ap-19-4|cardiovascular centers of the medulla oblongata
+bio-dych-013|V|ap-22-1|bronchospasms (that is, constriction of the bronchioles)
+bio-trav-001|V|ap-23-3|the enzyme salivary amylase , which initiates the breakdown of carbohydrates
+bio-trav-002|V|ap-23-6|The gallbladder primarily stores, concentrates, and releases bile
+bio-trav-004|V|ap-23-5|increase the absorptive surface area of the small intestine more than 600-fold
+bio-trav-005|V|ap-23-5|contains few nutrients except water, which is reabsorbed
+bio-trav-005|V|ap-23-5|mainly biotin, pantothenic acid, and vitamin K
+bio-trav-006|V|ap-23-3|Group the 32 adult teeth
+bio-trav-006|V|ap-23-3|Your 20 deciduous teeth
+bio-trav-007|V|ap-23-6|The pancreas produces pancreatic juice, which contains digestive enzymes
+bio-trav-007|V|ap-17-9|Compare and contrast the functions of insulin and glucagon The pancreas
+bio-trav-008|V|ap-24-7|Fat-soluble vitamins A, D, E, and K
+bio-trav-009|V|nhs-scurvy|Scurvy (severe vitamin C deficiency)
+bio-trav-010|V|ap-24-1|the body forms proteins by stringing together amino acids
+bio-trav-012|V|ap-23-2|Peristalsis consists of sequential, alternating waves of contraction and relaxation
+bio-trav-014|V|ap-23-3|The esophagus is a muscular tube that connects the pharynx to the stomach
+bio-trav-015|V|ap-23-5|these are the duodenum, jejunum, and ileum
+bio-trav-015|V|ap-23-6|bile and export it to the duodenum
+bio-trav-016|V|nhs-fibre|choosing wholegrain versions
+bio-dych-003|P|ap-23-3|tongue, upper esophageal sphincter, and epiglottis
+bio-dych-003|NOTE|Kapitola 23.3 opisuje úlohu príklopky pri prehĺtaní; citát je len z cieľov kapitoly.
+bio-dych-010|U|nhs-co|check the level of carbon monoxide in your blood
+bio-dych-010|NOTE|Väzba CO na hemoglobín nie je v stiahnutom texte doslovne potvrdená – potrebný ďalší zdroj.
+bio-dych-012|U|nhs-asthma|smoke, pollen or animals
+bio-dych-012|NOTE|Chýba zdroj k vplyvu fajčenia na riasinky a rakovinu pľúc – na doplnenie.
+bio-trav-002|V|ap-23-6|The digestive role of the liver is to produce bile and export it to the duodenum
+bio-trav-003|V|ap-23-4|The acidity also kills much of the bacteria you ingest with food
+bio-trav-003|V|ap-23-4|activates the protein-digesting enzyme pepsin
+bio-trav-011|U|ap-24-7|stored as excess calories
+bio-trav-011|NOTE|Energetická hodnota tukov (~38 kJ/g) nie je v stiahnutom zdroji citovaná.
+bio-trav-013|P|ap-23-6|The digestive role of the liver is to produce bile
+bio-trav-013|NOTE|Potvrdená tvorba žlče; ukladanie glykogénu a detoxikácia potvrdené v kap. 3.2 (hepatocytes detoxify).
+bio-trav-013|V|ap-3-2|Cells called hepatocytes in the liver detoxify many of these toxins
+bio-vyl-001|V|ap-25-4|Nephrons: The Functional Unit
+bio-vyl-002|P|ap-25-2|Identify the ureters, urinary bladder, and urethra
+bio-vyl-003|V|ap-25-1|two liters per day
+bio-vyl-003|V|ap-25-5|about 180 L/day in males and 150 L/day in females
+bio-vyl-003|NOTE|Zdroj: normálny objem moču ~1–2 l/deň; možnosť 1,5 l je v rozsahu.
+bio-vyl-004|V|ap-25-1|The kidneys must produce a minimum urine volume of about 500 mL/day to rid the body of wastes
+bio-vyl-007|V|ap-5-3|synthesizing vitamin D
+bio-vyl-008|V|ap-5-1|also helps protect the living cells of the epidermis from
+bio-vyl-009|V|ap-5-3|secrete water, salt, and other substances to cool the body when it becomes warm
+bio-riad-002|V|ap-12-1|The central nervous system (CNS) is the brain and spinal cord
+bio-riad-006|V|ap-14-1|the brain can extract color information from visual stimuli
+bio-riad-007|V|ap-14-1|collect at the optic disc and leave the eye as the optic nerve
+bio-riad-009|V|ap-14-1|The three ossicles are the malleus , incus , and stapes
+bio-riad-010|V|ap-14-1|The inner ear contains the cochlea and vestibule, which are responsible for audition and equilibrium
+bio-riad-011|V|ap-14-1|connected to the pharynx through the Eustachian tube, which helps equilibrate air pressure across the tympanic membrane
+bio-riad-012|V|ap-17-9|Insulin also reduces blood glucose levels
+bio-riad-013|V|ap-17-4|essential and unique component: iodine
+bio-riad-014|V|ap-17-6|One of the major functions of the adrenal gland is to respond to stress
+bio-riad-015|P|ap-17-3|Growth hormone (GH) Protein Promotes growth of body tissues
+bio-riad-015|NOTE|Rastový hormón z adenohypofýzy potvrdený; „nadradenosť“ hypofýzy citát nepotvrdzuje.
+bio-riad-017|V|ap-14-1|along with the lens, focuses light onto the retina
+bio-riad-001|V|ap-12-2|two types of cells, neurons and glial cells
+bio-riad-003|P|ap-13-2|is the cerebellum
+bio-riad-003|NOTE|Funkcia mozočka (koordinácia, rovnováha) nie je v citáte; overiť v kap. 13.2/16.
+bio-riad-016|P|ap-13-2|The wrinkled portion is the cerebral cortex
+bio-rozm-001|V|ap-27-2|Trace the path of an oocyte from ovary to fertilization
+bio-rozm-002|V|ap-28-1|Fertilization must occur in the distal uterine tube
+bio-rozm-004|P|ap-28-2|Describe how the placenta is formed and identify its functions
+bio-rozm-005|V|ap-28-7|When a male transmits a Y chromosome, the child is male
+bio-rozm-006|P|ap-27-2|ovulation —the release of an oocyte from the ovary
+bio-rozm-007|P|ap-27-1|Identify the importance of testosterone in reproductive function
+bio-zdr-002|V|nhs-cpr|after 30 compressions, provide two rescue breaths
+bio-zdr-003|V|nhs-cpr|Push at a rate of 100 to 120 per minute
+bio-zdr-006|V|nhs-nosebleed|sit down and lean forward, with your head tilted forward and your mouth open pinch your nose just above your nostrils
+bio-zdr-008|V|nhs-burns|Hold the burn or scald under cool running water for 20 minutes
+bio-zdr-012|V|nhs-frostbite|The skin needs to be warmed as soon as possible
+bio-zdr-004|V|nhs-recovery|who is not responding to you but is breathing normally
+bio-zdr-010|V|nhs-hypo|a small glass of fruit juice or sugary fizzy drink, 5 glucose or dextrose tablets
+bio-zdr-012|V|nhs-frostbite|do not rub the affected area
+bio-rozm-009|V|ap-28-2|and a fetus from the ninth week of gestation until birth
+bio-riad-004|P|ap-14-3|In response to this stimulation from the sensory neuron, the interneuron then inhibits the motor neuron
+bio-riad-004|NOTE|Zdroj opisuje reflexný oblúk na príklade (senzitívny neurón – interneurón – motorický neurón); schéma receptor–efektor je v obrázku.
+bio-gen-001|P|ap-28-7|A mutation is a change in the sequence of DNA nucleotides
+bio-gen-003|V|bi-12-1|Mendel presented the results of his experiments with nearly 30,000 pea plants
+bio-gen-004|V|bi-12-1|approximately 3:1
+bio-gen-006|V|bi-13-2|naming Down syndrome as trisomy 21, reflecting how this disorder results from possessing one extra chromosome 21
+bio-gen-008|V|ap-28-7|A mutation is a change in the sequence of DNA nucleotides
+bio-gen-010|V|bi-12-2|Diploid organisms that are homozygous at a given gene, or locus, have two identical alle
+bio-mikro-002|P|nhs-lyme|Lyme disease is a bacterial infection that can be spread to humans by infected ticks
+bio-mikro-002|NOTE|Potvrdená bakteriálna borelióza (nesprávna možnosť); vírusová podstata chrípky, osýpok a kliešťovej encefalitídy nie je v citátoch.
+bio-mikro-003|V|wsk-Alexander Fleming|antibiotickej substancie penicilín z plesne Penicillium notatum v roku 1928
+bio-mikro-004|V|bi-24-5|used to ferment sugars into CO 2 and ethyl alcohol
+bio-mikro-008|V|nhs-lyme|Lyme disease is a bacterial infection that can be spread to humans by infected ticks
+bio-gen-002|V|bi-14-2|so that A pairs with T, and G pairs with C
+bio-gen-005|P|bi-12-2|Physical characteristics are expressed through genes
+bio-mikro-001|P|bi-21-1|escaped from a host cell with the ability to enter another
+bio-mikro-010|V|nhs-antibiotics|Antibiotics do not work for viral infections such as colds and flu
+bio-mikro-005|V|wsk-Muchotrávka zelená|Považuje sa za celosvetovo najjedovatejšiu a najnebezpečnejšiu hubu
+bio-mikro-007|P|bi-24-1|Describe the composition of the mycelium
+bio-mikro-009|V|wsk-Pasterizácia|Jej podstatou je krátkodobé zvýšenie teploty
+bio-rast-001|V|bi-8-1|Photosynthesis uses solar energy, carbon dioxide, and water to produce energy-storing carbohydrates. Oxygen is generated as a waste product
+bio-rast-002|V|bi-8-1|chlorophyll, a pigment (molecule that absorbs light)
+bio-rast-003|V|bi-30-4|It contains stomata ( Figure 30.24 ): openings through which the exchange of gases takes place
+bio-rast-004|V|bi-32-1|development of pollen takes place in a structure known as the
+bio-rast-005|V|bi-32-2|pollination is defined as the placement or transfer of pollen from the anther to the stigma
+bio-rast-006|V|bi-32-2|the tissues of the ovary become the fruit
+bio-rast-008|V|bi-26-3|the monocots (parallel) and the dicots (branched)
+bio-rast-010|P|bi-30-5|The phloem and xylem are the main tissues responsible for this movement
+bio-rast-012|V|bi-30-3|The roots of seed plants have three major functions: anchoring the plant to the soil, absorbing wat
+bio-ziv-001|V|bi-29-5|Birds are endothermic
+bio-ziv-001|V|bi-29-6|Mammals are endothermic
+bio-ziv-002|V|bi-28-6|presence of six legs (three pairs)
+bio-ziv-003|V|bi-28-6|butterflies develop by complete metamorphosis
+bio-ziv-004|V|wsk-Vretenica severná|Je jediným jedovatým hadom prirodzene sa vyskytujúcom na území Slovenska
+bio-ziv-005|V|bi-28-6|spiders, scorpions, ticks, mites
+bio-ziv-006|P|bi-29-3|the metamorphosis that many frogs and salamanders undergo
+bio-ziv-008|V|bi-29-6|Monotremes are unique among mammals because they lay eggs
+bio-ziv-010|V|bi-29-2|allow the gills to be used exclusively for respiration
+bio-eko-001|P|bi-46-1|primary producers, primary consumers, and higher-level consumers
+bio-eko-002|P|bi-46-1|Differentiate between food chains and food webs
+bio-eko-005|V|bi-45-1|A population consists of all of the individuals of a particular species that occur in a
+bio-eko-007|V|wsk-Tatranský národný park|1. január [[1949]]
+bio-eko-008|V|bi-46-1|their abiotic (nonliving) environment
+bio-eko-010|V|bi-46-1|called decomposers or detritivores. These organisms are usually bacteria or fungi that recycle organic material
+bio-zdr-009|V|wsk-Automatický externý defibrilátor|fibrilácie komôr alebo inej závažnej srdcovej arytmie
+bio-zdr-011|V|CALC|BMI = hmotnosť / výška²; prepočet v tests/unit/math-answers.test.ts
+bio-vyl-006|P|ap-5-1|is composed of two main layers: the epidermis, made of closely packed epithelial cells, and the dermis
+bio-vyl-006|NOTE|OpenStax delí kožu na 2 vrstvy + podkožie (hypodermis); slovenské učebnice uvádzajú 3 vrstvy vrátane podkožného väziva – formulácia otázky je v súlade so slovenským učivom, ale terminológia sa líši.
+bio-gen-007|V|bi-12-2|hemophilia, and muscular dystrophy) are X-linked
+bio-gen-009|P|ap-18-6|ABO blood types are genetically determined
+bio-mikro-006|P|bi-24-3|photosynthetic organisms like algae to produce lichens
+bio-rast-007|P|bi-26-2|as seen in pine cones
+bio-rast-009|P|bi-25-4|why ferns and their relatives are more abundant in damp environments
+bio-ziv-009|V|bi-28-4|oligochaetes (earthworms and leeches)
+bio-opora-014|V|nhs-dislocation|A dislocated shoulder is when your upper arm bone comes out of place from your shoulder socket
+bio-obeh-015|V|ap-20-1|venous valves in the large veins of the extremities
+sjl-prav-002|V|wsk-Vybrané slová|mýliť sa, mylný, omyl, myslieť, myšlienka
+sjl-prav-002|V|wsk-Vybrané slová|jazyk, jazyčný, jazyčnica
+sjl-prav-002|NOTE|Slovo motyka nie je v zozname na sk.wikipedia (zoznam je neúplný); chybné slovo „mišlienka“ je potvrdené.
+sjl-prav-003|V|wsk-Vybrané slová|byť (jestvovať) , živobytie, bytosť, bytostný, bývalý, bývať
+sjl-prav-003|V|wsk-Vybrané slová|kobyla, obyčaj, obyčajný
+sjl-prav-015|V|wsk-Vybrané slová|sýkorka, syn, sypať
+sjl-prav-020|V|wsk-Vybrané slová|vykať, vydra
+sjl-prav-009|V|wsk-Ä|môže sa vyslovovať výlučne po obojperných a pernozubných spoluhláskach p, b, m a v
+sjl-prav-001|P|wsk-Vybrané slová|umyť, umývať
+sjl-prav-001|NOTE|Zdroj na sk.wikipedia neobsahuje úplný zoznam po L (sekcia je chybná – obsahuje české slová); „mlyn“ a „pýtať“ treba overiť v PSP (JÚĽŠ SAV – v čase auditu nedostupné).
+sjl-prav-019|U|wsk-Vybrané slová|Vybrané slová
+sjl-prav-019|NOTE|Sekcia L na sk.wikipedia je chybná; overiť v PSP.
+sjl-zvuk-002|P|wsk-Spoluhláska|tvrdé spoluhlásky : Toto sú tie spoluhláskové písmená, po ktorých sa píše v domácich slovách y
+sjl-zvuk-003|P|wsk-Spoluhláska|obojaké spoluhlásky : Toto sú tie spoluhláskové písmená
+sjl-zvuk-008|V|wsk-Prízvuk|V slovenskom jazyku je prízvuk na prvej slabike slova
+sjl-prav-012|P|wsk-Priama reč|„Ja to urobím“ [povedala Katka]
+sjl-zvuk-001|V|wsk-Dvojhláska|V slovenčine máme nasledujúce dvojhlásky: ie (predná), iu (vysoká), ia (stredná), ô (zadná)
+sjl-zvuk-002|V|wsk-Spoluhláska|Sú to: d, t, n, l, k, g, h, ch
+sjl-zvuk-003|V|wsk-Spoluhláska|Sú to: b, m, p, r, s, v, z, (f)
+sjl-tvar-002|V|wsk-Slovný druh|delia na ohybné a neohybné
+sjl-tvar-002|NOTE|Rozdelenie ohybné (podst., príd. mená, zámená, číslovky, slovesá) / neohybné podľa ŠVP SJL; citát potvrdzuje delenie.
+sjl-tvar-004|V|wsk-Skloňovanie v slovenčine|vzor žena ulica dlaň kosť
+sjl-tvar-004|NOTE|Zaradenie slova „pieseň“ k vzoru dlaň vychádza z tvaru G sg. piesne (koncovka -e ako dlane).
+sjl-tvar-005|V|wsk-Skloňovanie v slovenčine|vzor chlap hrdina
+sjl-tvar-006|V|wsk-Skloňovanie v slovenčine|vzor mesto srdce vysvedčenie dievča
+sjl-tvar-009|V|wsk-Zámeno|privlastňovacie zámeno (napr. môj, svoj)
+sjl-tvar-010|V|wsk-Číslovka|základné, druhové, skupinové, radové a násobné
+sjl-sklad-001|P|wsk-Podmet|Podmet je to, čo tvorí východiskový bod gramatickej stavby dvojčlennej vety
+sjl-sklad-010|V|wsk-Súvetie|podraďovacie súvetie - jedna veta je nadradená (hlavná), druhá je podradená (vedľajšia)
+sjl-lex-006|V|wsk-Tvorenie slov|kompozícia – skladanie (napr. červenohnedý)
+sjl-lex-007|V|wsk-Tvorenie slov|derivácia – odvodzovanie
+sjl-lit-010|V|wsk-Mor ho!|Mor ho! je hrdinská lyricko-epická báseň , ktorú napísal Samo Chalupka
+sjl-lit-013|V|wsk-Ľudovít Štúr|o na kultúrnej stredoslovenčine [ 7 ] ( 1843 )
+sjl-lit-014|V|wsk-Keď báčik z Chochoľova umrie|Autor Martin Kukučín
+sjl-lit-017|V|wsk-Pavol Dobšinský|folklorista a zberateľ ľudovej slovesnosti
+sjl-lit-018|V|wsk-Rómeo a Júlia|Rómeo a Júlia je tragédia od Williama Shakespeara
+sjl-lit-023|V|wsk-Ťapákovci|je novela napísaná Boženou Slančíkovou-Timravou v roku 1914
+sjl-lit-023|FIX|Zadanie upravené z „poviedky“ na „dielo“ – zdroj ho uvádza ako novelu.
+sjl-lit-002|V|wsk-Bájka|Bájka je epický žáner, v ktorom zvieratá, rastliny alebo neživé predmety konajú alebo hovoria ako ľudia
+sjl-lit-003|V|wsk-Povesť|o historickej (v širšom zmysle aj fantastickej) osobe, veci alebo udalosti
+sjl-lit-004|V|wsk-Balada|Dej je smutný, jednoduchý a zväčša sa končí tragicky
+sjl-lit-022|P|wsk-Metafora|Metafora (z gréckeho μεταφορά – prenos, prenesenie
+sjl-lit-024|V|wsk-Strofa|ednotka skladajúca sa z minimálne dvoch veršov
+sjl-sloh-001|P|wsk-Slohový postup|informačný slohový postup – informácia
+sjl-sloh-006|P|wsk-Slohový postup|výkladový slohový postup – explikácia, úvahový slohový
+sjl-sloh-006|NOTE|Zdroj uvádza aj samostatný „úvahový“ slohový postup; v ŠVP SJL je úvaha útvarom výkladového postupu – formulácia na kontrolu učiteľom.
+jaz-vzory-001|V|wikt-blanco|blanco ( feminine blanca
+jaz-vzory-001|V|TASK|Odvodenie zo zadania: la casa blanca → la mesa blanca (ženský rod, prídavné meno za podstatným).
+jaz-vzory-002|V|wikt-comer|como comes come comemos coméis comen
+jaz-vzory-002|V|wikt-beber|bebo bebes bebe bebemos bebéis beben
+jaz-vzory-003|V|wikt-profesor|masculine plural profesores
+jaz-vzory-003|FIX|Do zadania doplnený vzor „el libro = kniha; los libros = knihy“ – bez neho nebolo možné odvodiť člen los (otázka bola nejednoznačná).
+jaz-vzory-004|V|TASK|Odvodenie zo zadania: el niño → la niña, teda el hermano → la hermana.
+jaz-vzory-005|V|wikt-lentamente|lentamente slowly
+jaz-vzory-005|V|TASK|Odvodenie: rápido → rápidamente, teda lento → lentamente.
+jaz-vzory-006|V|TASK|Odvodenie zo zadania: canto → cantamos, teda bailo → bailamos.
+jaz-vzory-007|V|wikt-trabajar|first-person singular present trabajo
+jaz-vzory-007|V|TASK|Odvodenie zo zadania: Yo hablo → Yo no hablo, teda Yo no trabajo.
+jaz-vzory-008|V|TASK|Odvodenie zo zadania: un → el, teda una → la (la casa).
+jaz-vzory-009|V|wikt-negro|feminine negra , feminine plural negras
+jaz-vzory-009|FIX|Do zadania doplnený vzor „las casas blancas = biele domy“ – člen las nebol zo zadania odvoditeľný.
+jaz-vzory-010|V|wikt-escribir|escribo escribes escribe escribimos escribís escriben
+jaz-vzory-010|V|wikt-vivir|vivo vives vive vivimos vivís viven
+jaz-umely-001|V|TASK|kalo = veľký, fira = malý, mesi = dom, tuna = strom → fira tuna (jednoznačné).
+jaz-umely-002|V|TASK|tera → teraki (prípona -ki) → lopaki.
+jaz-umely-003|V|TASK|tu = ty, -ro = minulý čas → tu valaro.
+jaz-umely-004|V|TASK|ka = zápor pred slovesom → ka pilo.
+jaz-umely-005|V|TASK|vec – vlastník (nimi-sora) → pelu-tato.
+jaz-umely-006|V|TASK|ri·mo = 20, mo+so = 11 → 21 = rimo + so = rimoso.
+jaz-umely-007|V|TASK|poradie podmet – sloveso – predmet → Tora nosa peko.
+jaz-umely-008|V|TASK|-lin = zdrobnenina → buralin.
+jaz-umely-009|V|TASK|otázka = sloveso na začiatku → Kora tu?
+jaz-umely-010|V|TASK|kmeň + -it (mn. č.) + -am (na) → kasaitam.
+jaz-umely-011|P|TASK|-ri = vykonávateľ, -si = ten, kto sa učí; analógia „pacient“ = melasi je pravdepodobná, ale nie úplne jednoznačná (dopasi = „ten, kto sa učí“, nie „koho učia“).
+jaz-umely-012|V|TASK|zámeno + spojovník + podstatné meno → ta-vil.
+jaz-anal-001|P|TASK|Slovná analógia – správnosť je vecou významového úsudku, bez externého zdroja.
+jaz-anal-002|P|TASK|Slovná analógia – významový úsudok.
+jaz-anal-003|P|TASK|Slovná analógia – významový úsudok.
+jaz-anal-004|P|TASK|Slovná analógia – významový úsudok.
+jaz-anal-005|P|TASK|Slovná analógia – významový úsudok.
+jaz-anal-006|P|TASK|Slovná analógia – významový úsudok.
+jaz-anal-007|P|TASK|Mrkva je zelenina, ostatné ovocie – významový úsudok.
+jaz-anal-008|P|TASK|Viedeň leží v Rakúsku – významový úsudok.
+jaz-anal-009|P|TASK|Slovná analógia – významový úsudok.
+jaz-anal-010|P|TASK|Slovná analógia – významový úsudok.
+jaz-log-001|V|CALC|tests/unit/math-answers.test.ts
+jaz-log-002|V|CALC|tests/unit/math-answers.test.ts
+jaz-log-003|V|CALC|tests/unit/math-answers.test.ts
+jaz-log-004|V|CALC|tests/unit/math-answers.test.ts
+jaz-log-005|V|CALC|A(+2)C(+2)E(+2)G → I; overené v tests/unit/math-answers.test.ts
+jaz-log-006|V|TASK|Sylogizmus: všetci lekári → VŠ, Peter je lekár → Peter má VŠ (modus ponens).
+jaz-log-007|V|CALC|streda + 10 dní = streda + 3 = sobota; overené v testoch
+jaz-log-008|V|TASK|Jana > Eva > Mária → najnižšia Mária (tranzitivita).
+jaz-log-009|V|CALC|posun o +1 v abecede: LES → MFT; overené v testoch
+jaz-log-010|V|TASK|Niektoré študentky hrajú na klavíri a všetky chodia do školy → niektorí, čo chodia do školy, hrajú na klavíri.
+sjl-cit-001|V|TEXT|Smer tanca ukazuje ostatným včelám, kam majú letieť … rýchlosť napovedá, ako ďaleko je cieľ.
+sjl-cit-002|V|TEXT|Text: robotnice „vystriedajú viacero prác“; „Ubúda kvitnúcich lúk“.
+sjl-cit-003|P|TEXT|Určenie slohového postupu je interpretácia (vecný náučný text).
+sjl-cit-004|V|TEXT|„Prvé dni som chcela ísť domov, lebo som nikoho nepoznala a v noci bola zima.“
+sjl-cit-005|V|TEXT|Začiatok: chcela ísť domov; koniec: „sa mi odtiaľ nebude chcieť odísť“.
+sjl-cit-006|P|TEXT|Interpretácia myšlienky – významový úsudok.
+sjl-cit-007|P|TEXT|Žánrové určenie (súkromný list) podľa znakov textu.
+sjl-cit-008|V|TEXT|„Nečakám. Spomínam.“
+sjl-cit-009|P|TEXT|Inferencia – text to nehovorí priamo.
+sjl-cit-010|P|TEXT|Gramatický rozbor (príslovkové určenie spôsobu) – bez externého citátu.
+mat-cis-001|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-002|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-003|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-004|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-005|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-006|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-007|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-008|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-009|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-010|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-011|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-012|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-013|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-014|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-015|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-cis-016|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-001|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-002|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-003|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-004|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-005|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-006|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-007|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-008|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-009|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-perc-010|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-pom-001|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-pom-002|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-pom-003|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-pom-004|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-pom-005|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-pom-006|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-pom-007|P|TASK|Pojmová úloha (vlastnosti úmernosti) – overená logicky, bez externého citátu.
+mat-pom-008|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-pom-009|P|TASK|Pojmová úloha (vlastnosti úmernosti) – overená logicky, bez externého citátu.
+mat-vyr-001|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-002|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-003|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-004|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-005|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-006|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-007|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-008|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-009|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-010|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-011|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-vyr-012|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-001|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-002|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-003|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-004|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-005|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-006|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-007|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-008|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-009|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-010|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-011|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rov-012|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-001|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-002|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-003|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-004|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-005|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-006|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-007|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-008|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-009|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-010|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-011|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-012|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-013|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-rovina-014|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-001|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-002|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-003|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-004|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-005|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-006|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-007|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-008|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-009|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-010|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-001|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-002|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-003|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-004|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-005|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-006|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-007|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-008|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-009|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-stat-010|V|CALC|Nezávislý prepočet v tests/unit/math-answers.test.ts
+mat-tel-005|NOTE|Objem valca nie je súčasťou Testovania 9 2027 (špecifikácia NIVAM: „Do testovania nezaradíme: Objem a povrch valca…“) – zaradené ako všeobecná cvičná úloha.

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../app/AppContext';
 import { startTraining } from '../app/start';
-import { ACTIVE_QUESTIONS } from '../data/questions';
+import { VERIFIED_QUESTIONS } from '../data/questions';
 import { SUBJECT_BY_ID } from '../data/subjects';
 import type { SubjectId } from '../data/types';
 import { MASTERED_BOX } from '../lib/srs';
@@ -58,7 +58,7 @@ export function SubjectPage() {
         <h2>Témy</h2>
         <ul className="list">
           {subject.topics.map((t) => {
-            const qs = ACTIVE_QUESTIONS.filter((q) => q.topic === t.id);
+            const qs = VERIFIED_QUESTIONS.filter((q) => q.topic === t.id);
             const st = stats.get(t.id);
             const mastered = qs.filter((q) => (data.srs.get(q.id)?.box ?? 0) >= MASTERED_BOX).length;
             return (

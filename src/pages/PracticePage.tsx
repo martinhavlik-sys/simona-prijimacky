@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../app/AppContext';
 import { startTraining } from '../app/start';
-import { ACTIVE_QUESTIONS } from '../data/questions';
+import { VERIFIED_QUESTIONS } from '../data/questions';
 import { SUBJECTS } from '../data/subjects';
 import { MASTERED_BOX } from '../lib/srs';
 import { percent } from '../lib/scoring';
@@ -32,7 +32,7 @@ export function PracticePage() {
 
       <div className="grid-2" style={{ marginBottom: 16 }}>
         {ordered.map((s) => {
-          const qs = ACTIVE_QUESTIONS.filter((q) => q.subject === s.id);
+          const qs = VERIFIED_QUESTIONS.filter((q) => q.subject === s.id);
           const attempts = data.attempts.filter((a) => a.subject === s.id);
           const correct = attempts.filter((a) => a.correct).length;
           const mastered = qs.filter((q) => (data.srs.get(q.id)?.box ?? 0) >= MASTERED_BOX).length;

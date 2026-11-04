@@ -40,7 +40,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         getSettings(), getAllAttempts(), getAllSrs(), listStarred(), listSessions(),
       ]);
       setSettings(s);
-      setData({ attempts, srs, starred, sessions });
+      // odpovede z režimu neoverených otázok sa nezapočítavajú do štatistík pripravenosti
+      setData({ attempts: attempts.filter((a) => a.mode !== 'unverified'), srs, starred, sessions });
       setError(null);
     } catch (e) {
       console.error(e);

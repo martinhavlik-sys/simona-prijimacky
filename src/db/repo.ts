@@ -74,12 +74,13 @@ export async function answerQuestion(
   }
   const tx = db.transaction(['sessions', 'attempts', 'srs'], 'readwrite');
   const prevSrs = await tx.objectStore('srs').get(question.id);
-  await Promise.all([
+  const writes: Promise<unknown>[] = [
     tx.objectStore('sessions').put(next),
     tx.objectStore('attempts').put(makeAttempt(next, question, given, correct, now, timeMs)),
-    tx.objectStore('srs').put(updateSrs(prevSrs, question.id, correct, now)),
-    tx.done,
-  ]);
+  ];
+  // neoverené otázky neovplyvňujú plán opakovania
+  if (session.mode !== 'unverified') writes.push(tx.objectStore('srs').put(updateSrs(prevSrs, question.id, correct, now)));
+  await Promise.all([...writes, tx.done]);
   return next;
 }
 

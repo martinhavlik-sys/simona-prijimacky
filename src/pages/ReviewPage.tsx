@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../app/AppContext';
 import { startReview } from '../app/start';
-import { ACTIVE_QUESTIONS } from '../data/questions';
+import { VERIFIED_QUESTIONS } from '../data/questions';
 import { subjectName, topicName } from '../data/subjects';
 import { isDue, isProblem } from '../lib/srs';
 import { frequentMistakes } from '../lib/stats';
@@ -15,10 +15,10 @@ export function ReviewPage() {
   const now = Date.now();
 
   const problems = useMemo(
-    () => ACTIVE_QUESTIONS.filter((q) => { const s = data.srs.get(q.id); return s && isProblem(s); }),
+    () => VERIFIED_QUESTIONS.filter((q) => { const s = data.srs.get(q.id); return s && isProblem(s); }),
     [data.srs],
   );
-  const due = ACTIVE_QUESTIONS.filter((q) => { const s = data.srs.get(q.id); return s && isDue(s, now); }).length;
+  const due = VERIFIED_QUESTIONS.filter((q) => { const s = data.srs.get(q.id); return s && isDue(s, now); }).length;
   const byTopic = useMemo(() => {
     const m = new Map<string, number>();
     for (const q of problems) m.set(q.topic, (m.get(q.topic) ?? 0) + 1);

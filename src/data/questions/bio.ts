@@ -4,15 +4,16 @@
  */
 import { q } from './builder';
 
+// Ročníky podľa iŠVP Biológia – nižšie stredné vzdelávanie (ŠPÚ 2014), overené v dokumente biologia_nsv_2014.pdf
 const R = {
-  bunka: 'ŠVP Biológia ISCED 2 – Stavba tela organizmov: bunka, tkanivá (6.–7. roč.)',
-  clovek: 'ŠVP Biológia ISCED 2 – Človek a jeho telo (8. roč.)',
-  zdravie: 'ŠVP Biológia ISCED 2 – Človek a jeho telo: zdravý životný štýl, prvá pomoc (8. roč.)',
-  genetika: 'ŠVP Biológia ISCED 2 – Dedičnosť a premenlivosť (9. roč.)',
-  mikro: 'ŠVP Biológia ISCED 2 – Život s človekom: mikroorganizmy, huby (7. roč.)',
-  rastliny: 'ŠVP Biológia ISCED 2 – Živé organizmy a ich stavba: rastliny (6.–7. roč.)',
-  zivocichy: 'ŠVP Biológia ISCED 2 – Živé organizmy a ich stavba: živočíchy (6.–7. roč.)',
-  eko: 'ŠVP Biológia ISCED 2 – Ekosystémy, ochrana prírody (5.–6. a 9. roč.)',
+  bunka: 'iŠVP Biológia ISCED 2 (2014) – Živé organizmy a ich stavba: bunka, tkanivo (6. roč.); Základné životné procesy: bunka (8. roč.)',
+  clovek: 'iŠVP Biológia ISCED 2 (2014) – Človek a jeho telo (7. roč.)',
+  zdravie: 'iŠVP Biológia ISCED 2 (2014) – Človek a jeho telo: zásady predlekárskej prvej pomoci, zdravý životný štýl (7. roč.)',
+  genetika: 'iŠVP Biológia ISCED 2 (2014) – Dedičnosť a premenlivosť organizmov (8. roč.)',
+  mikro: 'iŠVP Biológia ISCED 2 (2014) – Život s človekom: mikroorganizmy (6. roč.); Živé organizmy: vírusy, baktérie, huby (6. roč.)',
+  rastliny: 'iŠVP Biológia ISCED 2 (2014) – Živé organizmy a ich stavba: stavba rastlín (6. roč.); výživa rastlín, fotosyntéza (8. roč.)',
+  zivocichy: 'iŠVP Biológia ISCED 2 (2014) – Živé organizmy: bezstavovce (6. roč.); Stavba a funkcie tela stavovcov (7. roč.)',
+  eko: 'iŠVP Biológia ISCED 2 (2014) – Organizmy a prostredie (5. roč.); Životné prostredie organizmov a človeka (8. roč.)',
 };
 
 const MULTI = ' Označ všetky správne odpovede.';
@@ -128,7 +129,7 @@ export const BIO_QUESTIONS = [
   q({ id: 'bio-opora-015', t: 'bio-opora', d: 2, ref: R.clovek,
     q: 'Ktoré kosti tvoria panvu?',
     o: ['stehenné kosti a krížová kosť', '*dve panvové kosti a krížová kosť', 'driekové stavce a kostrč', 'lopatky a krížová kosť'],
-    e: 'Panvu tvoria dve panvové (bedrové) kosti a krížová kosť.' }),
+    e: 'Panvu tvoria dve panvové (bedrové) kosti a krížová kosť, k nej je pripojená kostrč.', rev: 2 }),
   q({ id: 'bio-opora-016', t: 'bio-opora', d: 1, ref: R.clovek,
     q: 'Kde sa nachádza hladká svalovina?',
     o: ['v svaloch končatín', 'v srdci', '*v stenách žalúdka, čriev a ciev', 'v jazyku'],
@@ -213,8 +214,8 @@ export const BIO_QUESTIONS = [
     e: 'Chudokrvnosť (anémia) často súvisí s nedostatkom železa. Hemofília je porucha zrážania krvi, leukémia je nádorové ochorenie krvotvorby.' }),
   q({ id: 'bio-obeh-019', t: 'bio-obeh', d: 1, ref: R.clovek,
     q: 'Aká je normálna pokojová tepová frekvencia dospelého človeka?',
-    o: ['30–40 úderov za minútu', '*60–80 úderov za minútu', '120–140 úderov za minútu', '160–180 úderov za minútu'],
-    e: 'V pokoji srdce dospelého bije približne 60–80-krát za minútu (priemer okolo 70).' }),
+    o: ['30–40 úderov za minútu', '*60–100 úderov za minútu', '120–140 úderov za minútu', '160–180 úderov za minútu'],
+    e: 'Normálna pokojová tepová frekvencia dospelého je 60–100 úderov za minútu (často okolo 70).', rev: 2 }),
   q({ id: 'bio-obeh-020', t: 'bio-obeh', d: 3, ref: R.clovek,
     q: 'Do ktorej časti srdca privádzajú krv horná a dolná dutá žila?',
     o: ['do ľavej predsiene', '*do pravej predsiene', 'do pravej komory', 'do ľavej komory'],

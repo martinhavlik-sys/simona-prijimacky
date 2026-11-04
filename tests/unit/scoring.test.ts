@@ -4,7 +4,7 @@ import type { Question } from '../../src/data/types';
 
 const base: Omit<Question, 'type' | 'correctAnswers'> = {
   id: 'x-y-001', revision: 1, subject: 'mat', topic: 'mat-cisla', question: 'Q?', explanation: 'E…………', difficulty: 1,
-  sourceType: 'generated', curriculumRef: 'ref', verified: false, status: 'active', tags: [],
+  sourceType: 'generated', origin: 'general-practice', curriculumRef: 'ref', verificationStatus: 'VERIFIED', verificationMethod: 'none', evidence: [], auditNotes: [], teacherReviewed: false, status: 'active', tags: [],
 };
 
 describe('hodnotenie odpovedí', () => {

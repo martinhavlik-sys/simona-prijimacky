@@ -3,7 +3,7 @@ import { useApp } from '../app/AppContext';
 import { restoreBackup, validateBackup, type BackupFile } from '../db/backup';
 import { ConfirmDialog } from '../components/Dialog';
 import { SCHOOLS } from '../data/schools';
-import { ACTIVE_QUESTIONS } from '../data/questions';
+import { VERIFIED_QUESTIONS } from '../data/questions';
 
 export function OnboardingPage() {
   const { updateSettings, settings, reload } = useApp();
@@ -26,7 +26,7 @@ export function OnboardingPage() {
   return (
     <div className="main" style={{ maxWidth: 680, paddingBottom: 40 }}>
       <h1 style={{ marginTop: 20 }}>Vitaj v aplikácii SIMONA</h1>
-      <p className="muted">Osobný tréner na prijímacie skúšky na strednú školu. Obsahuje {ACTIVE_QUESTIONS.length} cvičných otázok.</p>
+      <p className="muted">Osobný tréner na prijímacie skúšky na strednú školu. Obsahuje {VERIFIED_QUESTIONS.length} overených cvičných otázok.</p>
 
       <div className="card">
         <label className="field">

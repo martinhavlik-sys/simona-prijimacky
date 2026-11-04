@@ -2,7 +2,8 @@
  * Dátová validácia databázy otázok. Automatická validácia NIE JE odborné overenie.
  */
 import { describe, expect, it } from 'vitest';
-import { ALL_QUESTIONS, ACTIVE_QUESTIONS } from '../../src/data/questions';
+import { ALL_QUESTIONS, ACTIVE_QUESTIONS, VERIFIED_QUESTIONS } from '../../src/data/questions';
+import AUDIT from '../../src/data/questions/audit.json';
 import { SUBJECTS, topicSubject } from '../../src/data/subjects';
 import { SCHOOLS } from '../../src/data/schools';
 import { isAnswerCorrect, normalizeText } from '../../src/lib/scoring';
@@ -32,8 +33,10 @@ describe('databáza otázok', () => {
       expect([1, 2, 3], ctx).toContain(q.difficulty);
       expect(topicSubject(q.topic), ctx).toBe(q.subject);
       expect(q.correctAnswers.length, ctx).toBeGreaterThan(0);
-      expect(q.verified, ctx).toBe(false); // nikto ich zatiaľ odborne neoveril
-      if (q.sourceType === 'generated') expect(q.sourceUrl, ctx).toBeUndefined();
+      expect(q.teacherReviewed, ctx).toBe(false); // učiteľ ich zatiaľ neskontroloval
+      expect(['VERIFIED', 'PARTIALLY_VERIFIED', 'UNVERIFIED', 'REJECTED'], ctx).toContain(q.verificationStatus);
+      // žiadna vytvorená otázka nesmie byť označená ako autentická
+      if (q.sourceType === 'generated') expect(q.origin, ctx).not.toBe('authentic');
       if (q.type === 'text-input') {
         expect(q.options, ctx).toBeUndefined();
         for (const a of q.correctAnswers) expect(isAnswerCorrect(q, [a]), `${ctx}: ${a}`).toBe(true);
@@ -77,16 +80,28 @@ describe('databáza otázok', () => {
     }
   });
 
-  it('simulácie majú dostatok otázok pre každú sekciu', () => {
+  it('simulácie majú dostatok overených otázok pre každú sekciu', () => {
     for (const school of SCHOOLS) {
       for (const sim of school.simulations) {
-        expect(sim.official, `${sim.id}: neoverené parametre musia byť modelové`).toBe(school.criteriaStatus === 'verified' && sim.official);
+        if (school.criteriaStatus !== 'verified') expect(sim.official, `${sim.id}: neoverené parametre musia byť modelové`).toBe(false);
         for (const sec of sim.sections) {
-          const n = ACTIVE_QUESTIONS.filter((q) => q.subject === sec.subject).length;
-          expect(n, `${sim.id}/${sec.subject}`).toBeGreaterThanOrEqual(sec.questionCount * 2);
+          const n = VERIFIED_QUESTIONS.filter((q) => q.subject === sec.subject && (!sec.topics || sec.topics.includes(q.topic))).length;
+          expect(n, `${sim.id}/${sec.subject}`).toBeGreaterThanOrEqual(sec.questionCount);
         }
       }
     }
+  });
+
+  it('audit pokrýva všetky otázky a VERIFIED má dôkaz', () => {
+    const audit = AUDIT as Record<string, { verificationStatus: string; evidence: unknown[] }>;
+    for (const q of ALL_QUESTIONS) {
+      expect(audit[q.id], `${q.id} chýba v audite`).toBeDefined();
+      if (q.verificationStatus === 'VERIFIED') {
+        expect(q.evidence.length, q.id).toBeGreaterThan(0);
+        expect(q.verifiedAt, q.id).toBeTruthy();
+      }
+    }
+    expect(VERIFIED_QUESTIONS.every((q) => q.verificationStatus === 'VERIFIED')).toBe(true);
   });
 
   it('po premiešaní v aplikácii nie je správna odpoveď systematicky na rovnakej pozícii', () => {

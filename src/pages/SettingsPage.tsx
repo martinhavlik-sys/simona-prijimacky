@@ -60,7 +60,11 @@ export function SettingsPage() {
       official: ALL_QUESTIONS.filter((q) => q.sourceType === 'official').length,
       adapted: ALL_QUESTIONS.filter((q) => q.sourceType === 'adapted').length,
       generated: ALL_QUESTIONS.filter((q) => q.sourceType === 'generated').length,
-      verified: ALL_QUESTIONS.filter((q) => q.verified).length,
+      verified: ALL_QUESTIONS.filter((q) => q.verificationStatus === 'VERIFIED').length,
+      partial: ALL_QUESTIONS.filter((q) => q.verificationStatus === 'PARTIALLY_VERIFIED').length,
+      unverified: ALL_QUESTIONS.filter((q) => q.verificationStatus === 'UNVERIFIED').length,
+      rejected: ALL_QUESTIONS.filter((q) => q.verificationStatus === 'REJECTED').length,
+      teacher: ALL_QUESTIONS.filter((q) => q.teacherReviewed).length,
     };
   }, []);
 
@@ -185,7 +189,8 @@ export function SettingsPage() {
         </ul>
         <p className="small" style={{ marginTop: 10 }}>
           Autentické otázky z prijímačiek: {bank.official} · upravené podľa testov: {bank.adapted} · originálne cvičné otázky: {bank.generated} ·
-          odborne overené učiteľom: {bank.verified}.
+          overené podľa zdroja: {bank.verified} · čiastočne: {bank.partial} · neoverené: {bank.unverified} · vyradené: {bank.rejected} ·
+          skontrolované učiteľom: {bank.teacher}.
         </p>
         <p className="small muted">
           Originálne otázky vznikli podľa učiva ZŠ (ŠVP) a tém prijímačiek. Prešli automatickou kontrolou štruktúry a výpočtov, ale nie
