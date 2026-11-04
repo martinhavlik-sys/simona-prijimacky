@@ -4,7 +4,7 @@
 - **React 19 + TypeScript + Vite 8** – statická SPA, žiadny backend.
 - **IndexedDB** (knižnica `idb`) – všetky výsledky lokálne v zariadení.
 - **PWA**: `vite-plugin-pwa` (Workbox) – manifest, ikony, Service Worker s precache celej aplikácie vrátane databázy otázok.
-- **Hosting**: Cloudflare Pages (statické súbory z `dist/`).
+- **Hosting**: Vercel – iba statické súbory z `dist/` (`vercel.json`: SPA rewrite, cache a bezpečnostné hlavičky). Bez serverových funkcií.
 - Bez účtov, cloudovej databázy, analytiky a externých AI API.
 
 ## Štruktúra
@@ -35,7 +35,14 @@ tests/e2e/         Playwright scenár reálneho používania (offline, záloha, 
 `id` (stabilné, `predmet-tema-NNN`), `revision`, `subject`, `topic`, `subtopic?`, `question`, `passage?`,
 `type` (single-choice / multiple-choice / text-input), `options?` (s voliteľnou poznámkou k možnosti), `correctAnswers`,
 `numeric?`, `caseSensitive?`, `explanation`, `difficulty` 1–3, `sourceType` (official / adapted / generated),
-`sourceSchool?`, `sourceYear?`, `sourceUrl?`, `curriculumRef`, `verified`, `status` (active / needs-review / retired), `tags`.
+`origin` (authentic / curriculum-original / general-practice), `sourceSchool?`, zdroj podporujúci odpoveď (`sourceTitle`, `sourceUrl`,
+`sourcePublisher`, `sourceYear`, `sourceSection`), `verificationStatus` (VERIFIED / PARTIALLY_VERIFIED / UNVERIFIED / REJECTED),
+`verificationMethod`, `verifiedAt`, `evidence[]` (zdroje s citátmi), `auditNotes[]`, `curriculumRef`, `teacherReviewed`
+(kontrola učiteľom – oddelená od overenia podľa zdroja), `status` (active / needs-review / retired), `tags`.
+
+Výsledok auditu je v `src/data/questions/audit.json` (generuje `npm run audit:build` z `audit/evidence.txt`) a pri načítaní sa
+zlúči s otázkami. Predvolený tréning, denný tréning, opakovanie a simulácie používajú len `VERIFIED`. Režim „Neoverené otázky“
+(session mode `unverified`) ukladá odpovede, ale nemení plán opakovania a nezapočítava sa do štatistík.
 
 ## Lokálne úložisko (IndexedDB `simona`, verzia 1)
 | Store | Obsah |
@@ -73,4 +80,10 @@ Obnova je atomická (jedna transakcia). Na iPade sa záloha ukladá cez zdieľac
 ## Offline a aktualizácie
 Service Worker predcachuje všetky súbory (≈ 530 kB). Nová verzia sa stiahne na pozadí, aplikácia zobrazí
 „Je dostupná nová verzia“ → po potvrdení sa načíta. IndexedDB sa pri aktualizácii nemení.
-`_headers`: `index.html`, `sw.js` a manifest bez cache, `/assets/*` immutable.
+`vercel.json`: `index.html`, `sw.js` a manifest bez cache, `/assets/*` immutable, CSP bez inline skriptov.
+
+## Dizajn
+Vlastný dizajnový systém (`src/styles/app.css`) inšpirovaný Apple HIG: systémové písmo, zoskupené zoznamy, priesvitné lišty,
+veľké nadpisy, dotykové plochy ≥ 44 pt. Svetlý režim predvolený, tmavý voliteľný (`data-theme` na `<html>`), bočný panel
+od šírky 1024 px (iPad na šírku), spodná lišta na výšku, bezpečné oblasti (`env(safe-area-inset-*)`),
+`prefers-reduced-motion` vypína animácie, `interactive-widget=resizes-content` pre virtuálnu klávesnicu.

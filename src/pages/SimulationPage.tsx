@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../app/AppContext';
 import { startSimulation } from '../app/start';
-import { SCHOOLS } from '../data/schools';
+import { SCHOOLS, T9_RESOURCES } from '../data/schools';
 import { subjectName } from '../data/subjects';
 import type { School, SimulationConfig } from '../data/types';
 import { ConfirmDialog } from '../components/Dialog';
@@ -11,9 +11,10 @@ import { sessionResult } from '../lib/stats';
 
 const STATUS_LABEL: Record<School['criteriaStatus'], { text: string; cls: string }> = {
   verified: { text: 'Kritériá overené', cls: 'ok' },
-  'partially-verified': { text: 'Kritériá čiastočne overené', cls: 'model' },
+  'partially-verified': { text: 'Oficiálne kritériá (bez počtu úloh)', cls: 'mint' },
   unverified: { text: 'Kritériá neoverené', cls: 'model' },
 };
+const DOC_STATUS: Record<string, string> = { downloaded: 'stiahnuté a spracované', 'search-snippet-only': 'len z vyhľadávania', blocked: 'nedostupné' };
 
 export function SimulationPage() {
   const { school: target, data } = useApp();
@@ -35,8 +36,9 @@ export function SimulationPage() {
   return (
     <div>
       <div className="page-head"><h1>Simulácia prijímačiek</h1></div>
-      <p className="muted">
+      <p className="lead">
         Test na čas ako na skutočnej skúške. Počas testu sa riešenia nezobrazujú – podrobný rozbor uvidíš až po odovzdaní.
+        Používajú sa iba overené otázky.
       </p>
 
       {openSim && (
@@ -58,17 +60,25 @@ export function SimulationPage() {
               {target?.id === school.id && <span className="chip accent">moja cieľová škola</span>}
               <span className={`chip ${status.cls}`}>{status.text}</span>
             </div>
-            <div className="small muted" style={{ marginBottom: 8 }}>{school.address}</div>
-            <p className="small">{school.criteriaNote}</p>
-            <div className="small" style={{ marginBottom: 12 }}>
-              Zdroje:{' '}
-              {school.criteriaSources.map((s, i) => (
-                <span key={s.url}>
-                  {i > 0 && ' · '}
-                  <a href={s.url} target="_blank" rel="noreferrer noopener">{s.label}</a>
-                </span>
-              ))}
-            </div>
+            <div className="small muted" style={{ marginBottom: 8 }}>{school.address} · kritériá {school.criteriaYear}</div>
+            <p className="small secondary-text">{school.criteriaNote}</p>
+            <details style={{ marginBottom: 12 }}>
+              <summary className="link-btn" style={{ cursor: 'pointer' }}>Podmienky prijatia a zdroje</summary>
+              <ul className="small" style={{ margin: '8px 0', paddingLeft: 20 }}>
+                {school.keyFacts.map((f) => <li key={f}>{f}</li>)}
+              </ul>
+              {school.missingSubjects?.length ? (
+                <p className="small" style={{ color: 'var(--warn)' }}>V aplikácii zatiaľ chýba: {school.missingSubjects.join(', ')}.</p>
+              ) : null}
+              <ul className="small" style={{ margin: 0, paddingLeft: 20 }}>
+                {school.criteriaSources.map((d) => (
+                  <li key={d.label}>
+                    <a href={d.url} target="_blank" rel="noreferrer noopener">{d.label}</a> – {d.year}, {DOC_STATUS[d.status]} ({new Date(d.retrievedAt).toLocaleDateString('sk-SK')})
+                    {d.note ? ` – ${d.note}` : ''}
+                  </li>
+                ))}
+              </ul>
+            </details>
             <ul className="list">
               {school.simulations.map((sim) => {
                 const qCount = sim.sections.reduce((s, x) => s + x.questionCount, 0);
@@ -96,6 +106,19 @@ export function SimulationPage() {
         );
       })}
 
+      <div className="section-title">Oficiálne testy Testovania 9 (externé odkazy)</div>
+      <div className="card">
+        <p className="small secondary-text">
+          Výsledok Testovania 9 sa započítava na SZŠ Záhradnícka a na SZŠ Strečnianska umožňuje prijatie bez skúšky (aspoň 80 %). Oficiálne
+          testy s kľúčmi zverejňuje NIVAM. Aplikácia ich kvôli autorským právam nekopíruje – otvoria sa na stránke NIVAM (vyžaduje internet).
+        </p>
+        <ul className="small" style={{ margin: 0, paddingLeft: 20 }}>
+          {T9_RESOURCES.map((r) => (
+            <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer noopener">{r.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
       {pending && (
         <ConfirmDialog
           title={pending.name}
@@ -107,8 +130,8 @@ export function SimulationPage() {
               </p>
               <p className="small muted">
                 Otázky s viacerými správnymi odpoveďami sa hodnotia ako správne iba vtedy, ak označíš všetky správne a žiadnu nesprávnu.
-                {!pending.official && ' Ide o modelový test – parametre nie sú prevzaté z oficiálnych kritérií školy.'}
               </p>
+              <p className="small muted">{pending.note}</p>
             </div>
           }
           confirmLabel="Začať test"

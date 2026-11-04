@@ -9,7 +9,7 @@ import { DailyChart, LineChart, Progress } from '../components/Charts';
 
 export function StatsPage() {
   const { data } = useApp();
-  const finished = data.sessions.filter((s) => s.status === 'finished');
+  const finished = data.sessions.filter((s) => s.status === 'finished' && s.mode !== 'unverified');
   const sims = finished.filter((s) => s.mode === 'simulation').slice().reverse();
   const correct = data.attempts.filter((a) => a.correct).length;
   const timeline = useMemo(() => dailyTimeline(data.attempts, 21), [data.attempts]);
@@ -42,7 +42,7 @@ export function StatsPage() {
       </div>
       <p className="small muted">
         Posledná aktivita: {last ? new Date(last.answeredAt).toLocaleString('sk-SK') : '–'}. Úspešnosť v tréningu ukazuje, ako ti ide učivo –
-        nie je to pravdepodobnosť prijatia na školu.
+        nie je to pravdepodobnosť prijatia na školu. Odpovede z režimu neoverených otázok sa nezapočítavajú.
       </p>
 
       <div className="card">

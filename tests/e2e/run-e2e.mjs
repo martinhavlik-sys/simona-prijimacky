@@ -28,7 +28,8 @@ function step(name, ok, detail = '') {
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
 function startServer() {
-  const p = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe', detached: true });
+  // server napodobňujúci Vercel (vercel.json: rewrites, hlavičky vrátane CSP)
+  const p = spawn('node', ['scripts/vercel-like-server.mjs', String(PORT)], { stdio: 'pipe', detached: true });
   return new Promise((resolve, reject) => {
     const t = setTimeout(() => reject(new Error('server timeout')), 20000);
     p.stdout.on('data', (d) => { if (d.toString().includes(String(PORT))) { clearTimeout(t); resolve(p); } });
@@ -73,6 +74,7 @@ const context = await browser.newContext({ ...devices['iPad (gen 7)'], acceptDow
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
+page.on('console', (m) => { if (m.type() === 'error' && /Content Security Policy|Refused to/i.test(m.text())) errors.push('CSP: ' + m.text()); });
 
 try {
   /* 1. prvé otvorenie + onboarding */
@@ -232,7 +234,56 @@ try {
   assert(upd === offCount, `po aktualizácii ${upd} != ${offCount}`);
   step('Aktualizácia na novú verziu zachová výsledky', true, `${upd} odpovedí`);
 
-  /* 13. responzivita – telefón na výšku a iPad na šírku */
+  /* 13. vizuálna kontrola hlavných obrazoviek – iPad na výšku a na šírku, svetlý aj tmavý režim */
+  const SCREENS = [
+    ['dashboard', '/'], ['predmety', '/precvicovat'], ['temy', '/precvicovat/bio'], ['simulacia', '/simulacia'],
+    ['statistiky', '/statistiky'], ['oznacene', '/oznacene'], ['nastavenia', '/nastavenia'],
+  ];
+  const lastResult = await page.evaluate(() => new Promise((res) => {
+    const r = indexedDB.open('simona');
+    r.onsuccess = () => { const tx = r.result.transaction('sessions'); const q = tx.objectStore('sessions').getAll(); q.onsuccess = () => { const f = q.result.filter((x) => x.status === 'finished').sort((a, b) => b.finishedAt - a.finishedAt); res(f[0]?.id); r.result.close(); }; };
+  }));
+  if (lastResult) SCREENS.push(['vysledok', `/vysledok/${lastResult}`]);
+  for (const [orient, vp] of [['vyska', { width: 820, height: 1180 }], ['sirka', { width: 1180, height: 820 }]]) {
+    await page.setViewportSize(vp);
+    for (const [name, path] of SCREENS) {
+      await page.goto(BASE + path);
+      await page.waitForTimeout(350);
+      await page.screenshot({ path: `${SHOTS}/ui-${orient}-${name}.png`, fullPage: true });
+    }
+  }
+  // trénovací režim (otázka + spätná väzba) na výšku
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto(BASE + '/precvicovat/sjl');
+  await page.getByRole('button', { name: 'Precvičiť' }).first().click();
+  await page.locator('.question-text').waitFor();
+  await page.screenshot({ path: `${SHOTS}/ui-vyska-trening.png` });
+  await page.locator('.option').first().click().catch(() => page.locator('#answer').fill('x'));
+  await page.getByRole('button', { name: 'Potvrdiť odpoveď' }).click();
+  await page.locator('.feedback').waitFor();
+  await page.screenshot({ path: `${SHOTS}/ui-vyska-spatna-vazba.png` });
+  await page.getByRole('button', { name: 'Zdroj a overenie' }).click();
+  await page.getByRole('dialog').waitFor();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${SHOTS}/ui-vyska-zdroj-a-overenie.png` });
+  await page.keyboard.press('Escape');
+  // tmavý režim
+  await page.goto(BASE + '/nastavenia');
+  await page.getByRole('heading', { name: 'Vzhľad' }).waitFor();
+  await page.getByRole('button', { name: 'Tmavý' }).click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark', null, { timeout: 5000 });
+  for (const [name, path] of [['dashboard', '/'], ['simulacia', '/simulacia'], ['statistiky', '/statistiky']]) {
+    await page.goto(BASE + path);
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${SHOTS}/ui-tmavy-${name}.png`, fullPage: true });
+  }
+  const theme = await page.evaluate(() => document.documentElement.dataset.theme);
+  step('Tmavý režim sa uloží a použije', theme === 'dark', theme);
+  await page.goto(BASE + '/nastavenia');
+  await page.getByRole('button', { name: 'Svetlý' }).click();
+  step('Screenshoty hlavných obrazoviek (iPad na výšku, na šírku, tmavý režim)', true, `${SCREENS.length * 2 + 6} snímok`);
+
+  /* 14. responzivita – telefón na výšku a iPad na šírku */
   for (const [name, vp] of [['iphone', { width: 390, height: 844 }], ['ipad-sirka', { width: 1180, height: 820 }]]) {
     await page.setViewportSize(vp);
     await page.goto(BASE + '/');
@@ -249,6 +300,7 @@ try {
   try { process.kill(-server.pid); } catch { server.kill(); }
   // obnov produkčný build s pôvodnou verziou
   execSync('npx vite build', { stdio: 'ignore' });
+  if (errors.length === 0) console.log('Žiadne JS chyby ani porušenia CSP na stránke.');
 }
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} krokov OK`);

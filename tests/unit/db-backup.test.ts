@@ -122,3 +122,23 @@ describe('zálohy', () => {
     expect(needsBackupReminder(now - 8 * 86400000, 20, now)).toBe(true);
   });
 });
+
+describe('kompatibilita s predchádzajúcou verziou a režim neoverených otázok', () => {
+  it('nastavenia z verzie 1.0 (bez theme/reportedQuestions) sa načítajú s predvolenými hodnotami', async () => {
+    const { getDb } = await import('../../src/db/db');
+    const db = await getDb();
+    await db.put('kv', { name: 'Simonka', targetSchoolId: 'szs-strecnianska', onboarded: true, dailyCount: 10, lastBackupAt: null, createdAt: 1 }, 'settings');
+    const s = await getSettings();
+    expect(s.theme).toBe('light');
+    expect(s.reportedQuestions).toEqual([]);
+    expect(s.targetSchoolId).toBe('szs-strecnianska');
+  });
+
+  it('odpoveď v režime neoverených otázok sa uloží, ale nezmení plán opakovania', async () => {
+    let s = createSession({ mode: 'unverified', title: 'N', questions: qs });
+    await saveSession(s);
+    s = await answerQuestion(s, qs[0], ['zzz'], 500);
+    expect(await getAllAttempts()).toHaveLength(1);
+    expect((await getAllSrs()).size).toBe(0);
+  });
+});

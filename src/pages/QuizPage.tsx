@@ -155,8 +155,9 @@ export function QuizPage() {
       // čas mohol medzitým pribudnúť (časomiera) – zachováme aktuálnu hodnotu
       const elapsedSec = sessionRef.current?.elapsedSec ?? s.elapsedSec;
       const next = { ...s, elapsedSec, currentIndex: Math.max(0, Math.min(total - 1, index)) };
-      setSession(next);
+      // najprv uložiť, až potom zobraziť – po zatvorení aplikácie sa pokračuje na správnej otázke
       await saveSession(next);
+      setSession(next);
     } finally {
       setNavBusy(false);
     }
@@ -227,7 +228,7 @@ export function QuizPage() {
           <IconX />
         </button>
         <div className="grow">
-          <div className="small muted">
+          <div className="q-meta small">
             {session.title} · otázka {idx + 1} z {total}
           </div>
           <Progress value={((isSim ? answeredCount : idx + (revealed ? 1 : 0)) / total) * 100} />
@@ -248,7 +249,10 @@ export function QuizPage() {
           <button className="btn" onClick={() => void nextQuestion()}>Pokračovať</button>
         </div>
       ) : (
-        <div className="card">
+        <div className="card quiz-card">
+          {session.mode === 'unverified' && (
+            <div className="chip model" style={{ marginBottom: 10 }}>Neoverená otázka – nezapočítava sa do pokroku</div>
+          )}
           <div className="chips" style={{ marginBottom: 12 }}>
             <span className="chip accent">{subjectName(question.subject)}</span>
             <span className="chip">{topicName(question.topic)}</span>
@@ -272,6 +276,12 @@ export function QuizPage() {
                 autoCapitalize="off"
                 spellCheck={false}
                 placeholder={question.numeric ? 'Napíš číslo' : 'Napíš odpoveď'}
+                enterKeyHint="done"
+                onFocus={(e) => {
+                  // na iPade: po zobrazení klávesnice posunúť pole do viditeľnej časti
+                  const el = e.currentTarget;
+                  setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !isSim && !revealed) void confirmAnswer();
                 }}
@@ -313,17 +323,19 @@ export function QuizPage() {
 
           {revealed && (
             <div className={`feedback ${correctNow ? 'ok' : 'bad'}`} role="status">
-              <h3>{correctNow ? 'Správne!' : 'Nesprávne'}</h3>
+              <h3>{correctNow ? <IconCheck width={20} /> : <IconX width={20} />} {correctNow ? 'Správne' : 'Nesprávne'}</h3>
               {!correctNow && (
                 <p>
                   <strong>Správna odpoveď:</strong> {formatCorrectAnswer(question)}
                 </p>
               )}
               <p style={{ marginBottom: 0 }}>{question.explanation}</p>
-              <SourceNote question={question} />
-              <button className="btn ghost small" style={{ paddingLeft: 0 }} onClick={() => setReportOpen(true)}>
-                <IconFlag width={18} /> Nahlásiť chybu v otázke
-              </button>
+              <div className="feedback-foot">
+                <SourceNote question={question} />
+                <button type="button" className="link-btn source-link" onClick={() => setReportOpen(true)}>
+                  <IconFlag width={16} /> Nahlásiť chybu
+                </button>
+              </div>
             </div>
           )}
 
@@ -353,7 +365,7 @@ export function QuizPage() {
       )}
 
       {isSim && (
-        <div className="card">
+        <div className="card quiz-card">
           <div className="small muted" style={{ marginBottom: 10 }}>
             Prehľad otázok – zodpovedané {answeredCount} z {total}. Odpovede môžeš meniť až do odovzdania.
           </div>

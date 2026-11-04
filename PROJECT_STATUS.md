@@ -1,49 +1,35 @@
 # PROJECT_STATUS – SIMONA
 
-Posledná aktualizácia: 3. 11. 2026 · Vetva: `claude/simona-app-development-ddiun8` (main nedotknutá) · Verzia 1.0.0 · Databáza otázok 2026.11.1
+Posledná aktualizácia: 4. 11. 2026 · Vetva: `claude/simona-app-development-ddiun8` (main nedotknutá) · Verzia 1.0.0 · Databáza otázok 2026.11.2
 
 ## Aktuálna fáza
-**Fázy A–G dokončené**, čaká sa na schválenie nasadenia a na overenie na fyzickom iPade.
+**Fáza 2 dokončená** (overenie obsahu, Apple UI, Vercel). Čaká sa na schválenie nasadenia a test na fyzickom iPade.
 
-## Stav funkcií
-| Funkcia | Stav |
+## Stav
+| Oblasť | Stav |
 |---|---|
-| Úvodná obrazovka (privítanie, Dnešný tréning, akcie, štatistiky, odporúčania, posledné výsledky) | DONE |
-| Tréning podľa predmetu / témy / školy so spätnou väzbou a vysvetlením | DONE |
-| Simulácie podľa školy (čas, body, sekcie, bez riešení, rozbor) | DONE – parametre sú **modelové** |
-| Inteligentné opakovanie (Leitner) a Opakovanie chýb | DONE |
-| Denný tréning (10/15/20 otázok, mix) | DONE |
-| Hviezdičky / Moje označené otázky | DONE |
-| Štatistiky (testy, odpovede, úspešnosť, vývoj, predmety, témy, chyby, posledná aktivita) | DONE |
-| Výber cieľovej školy, konfigurácia škôl oddelená (`src/data/schools.ts`) | DONE |
-| IndexedDB – priebežné ukladanie, obnovenie rozpracovaného testu, migrácie | DONE |
-| Záloha/obnova JSON (verzia, SHA-256, kompatibilita, potvrdenie), obnova z uvítacej obrazovky | DONE |
-| Nahlásenie chyby v otázke | DONE |
-| PWA: manifest, ikony, Service Worker, offline, aktualizácie | DONE (Chromium) / NOT TESTED (Safari iPad) |
-| Cloudflare Pages konfigurácia (`_headers`, `.nvmrc`, návod) | DONE – nasadenie **nevykonané** (čaká na schválenie) |
-
-## Obsah
-- 446 originálnych otázok (SJL 130, BIO 181, MAT 93, JAZ 42), všetky `generated`, `verified: false`.
-- Autentické historické testy: 0 – **BLOCKED**: sieť prostredia blokuje domény škôl (edupage.org, gymhron.sk).
+| Funkcie z fázy 1 (tréning, simulácie, opakovanie, denný tréning, hviezdičky, štatistiky, zálohy, offline) | DONE – zachované, regresne otestované |
+| Prieskum: SZŠ Strečnianska – kritériá 2026/2027 (2027/2028 ešte nezverejnené) | DONE |
+| Prieskum: SZŠ Záhradnícka – kritériá 2027/2028 | DONE |
+| Prieskum: GFGL Hronská | **BLOCKED** – gymhron.sk nedostupné (connection reset, aj archive.org) |
+| Testovanie 9 – špecifikácie 2027, odkazy na oficiálne testy (bez kopírovania – autorské práva NIVAM) | DONE |
+| Audit 446 otázok (zdroj + citát overený skriptom / nezávislý výpočet) | DONE – 286 VERIFIED, 54 PARTIALLY, 106 UNVERIFIED, 0 REJECTED; 7 opráv |
+| Dátový model: source*, verificationStatus/Method, verifiedAt, evidence, origin, teacherReviewed | DONE |
+| UI „Zdroj a overenie“ pri každej otázke | DONE |
+| Predvolené testy iba z VERIFIED, režim „Neoverené otázky“ mimo štatistík | DONE |
+| Apple-style UI, svetlý/tmavý/systémový vzhľad, bočný panel na iPade na šírku, Reduce Motion, safe areas, klávesnica | DONE (Chromium) / NOT TESTED (Safari iPad) |
+| Vercel: `vercel.json` (SPA rewrite, cache, CSP), odstránené `_headers` a `.nvmrc` | DONE – nasadenie **nevykonané** |
 
 ## Výsledky testov
-- `npm test`: 102 testov OK · `tsc -b` OK · `npm run build` OK
-- `npm run e2e`: 14/14 krokov OK (onboarding, tréning, znovuotvorenie, rozpracovaný test, simulácia, štatistiky,
-  opakovanie, hviezdičky, záloha, strata dát + obnova, offline, aktualizácia, responzivita)
+- `tsc -b` OK · `npm run build` OK · `npm test` **133 OK** · `npm run e2e` **16/16 OK** (offline, záloha/obnova, aktualizácia, tmavý režim, screenshoty, bez CSP chýb)
 
-## Blokery (vyžadujú zásah)
-1. **Nasadenie** – schválenie rodiča + prepojenie Cloudflare Pages s GitHubom (návod v README).
-2. **Prístup k webom škôl** – povoliť v sieťových nastaveniach prostredia domény `szsba.edupage.org`, `szsbaza.edupage.org`,
-   `gymhron.sk`, `www.gymhron.sk` (prípadne `*.edupage.org`), alebo PDF stiahnuť ručne a nahrať do `sources/`.
-3. **Kritériá 2027/2028** – zatiaľ nezverejnené / neoverené.
-
-## Známe obmedzenia
-- Testované v Chromiu s emuláciou iPadu, nie v Safari (checklist v `docs/testing.md`).
-- CSP hlavičky z `_headers` sa uplatnia až na Cloudflare – overiť po nasadení.
-- `npm audit`: 10 nálezov (low/moderate) v build-time závislostiach workbox-build (ejs/jake) – nejdú do aplikácie.
-
-## Ďalší krok
-Schválenie nasadenia → test na iPade → doplnenie oficiálnych kritérií a vzorových testov → odborná kontrola otázok.
+## Blokery / rozhodnutia pre používateľa
+1. **Schválenie nasadenia na Vercel** a prepojenie s GitHubom (README).
+2. **GFGL kritériá** – web nedostupný z prostredia; potrebné ručne stiahnuť alebo overiť v škole.
+3. **Pravidlá slovenského pravopisu (JÚĽŠ SAV)** nedostupné – 86 otázok zo SJL zostáva UNVERIFIED.
+4. **Chémia** – SZŠ Záhradnícka ju vyžaduje pri odboroch laborant (2027/2028); v aplikácii chýba. Rozhodnúť podľa záujmu o odbor.
+5. Učiteľská kontrola otázok (teacherReviewed) – zatiaľ 0.
 
 ## Pokračovanie po prerušení
-`npm install && npm test && npm run build && npm run e2e`; obsah otázok v `src/data/questions/`, školy v `src/data/schools.ts`.
+`npm install && npm test && npm run build && npm run e2e`. Audit: `npm run audit:fetch && npm run audit:build`.
+Kritériá škôl: `src/data/schools.ts`; otázky: `src/data/questions/`; evidencia: `audit/`.

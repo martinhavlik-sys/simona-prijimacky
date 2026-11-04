@@ -23,7 +23,7 @@ export function DailyChart({ data }: { data: DayStat[] }) {
         const y = padT + innerH - (p / 100) * innerH;
         return (
           <g key={p}>
-            <line x1={padL} x2={W - 8} y1={y} y2={y} stroke="#e2e5ef" />
+            <line className="grid-line" x1={padL} x2={W - 8} y1={y} y2={y} />
             <text x={padL - 6} y={y + 4} textAnchor="end">{p} %</text>
           </g>
         );
@@ -61,7 +61,7 @@ export function LineChart({ points }: { points: { label: string; value: number }
         const y = padT + innerH - (p / 100) * innerH;
         return (
           <g key={p}>
-            <line x1={padL} x2={W - 16} y1={y} y2={y} stroke="#e2e5ef" />
+            <line className="grid-line" x1={padL} x2={W - 16} y1={y} y2={y} />
             <text x={padL - 6} y={y + 4} textAnchor="end">{p} %</text>
           </g>
         );
@@ -76,5 +76,27 @@ export function LineChart({ points }: { points: { label: string; value: number }
         </g>
       ))}
     </svg>
+  );
+}
+
+/** Kruhový ukazovateľ (napr. denný cieľ). */
+export function Ring({ value, label, done, color = '#fff', track = 'rgba(255,255,255,0.25)' }: { value: number; label: string; done?: boolean; color?: string; track?: string }) {
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  const v = Math.max(0, Math.min(1, value));
+  return (
+    <div className="ring" role="img" aria-label={label}>
+      <svg viewBox="0 0 84 84">
+        <circle cx="42" cy="42" r={r} fill="none" stroke={track} strokeWidth="8" />
+        <circle cx="42" cy="42" r={r} fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${c * v} ${c}`} />
+      </svg>
+      <div className="ring-label" style={{ color }}>
+        {done ? (
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'none' }} aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
+        ) : (
+          label
+        )}
+      </div>
+    </div>
   );
 }

@@ -153,6 +153,16 @@ export function SettingsPage() {
         </div>
       </div>
 
+      <div className="card">
+        <h2>Vzhľad</h2>
+        <div className="seg" role="group" aria-label="Vzhľad aplikácie">
+          {([['light', 'Svetlý'], ['dark', 'Tmavý'], ['system', 'Podľa systému']] as const).map(([v, l]) => (
+            <button key={v} className={settings.theme === v ? 'on' : ''} aria-pressed={settings.theme === v} onClick={() => void updateSettings({ theme: v })}>{l}</button>
+          ))}
+        </div>
+        <p className="xsmall muted" style={{ margin: '8px 0 0' }}>Animácie sa automaticky vypnú, ak máš v iPade zapnuté Znížiť pohyb (Reduce Motion).</p>
+      </div>
+
       <div className="card" id="zaloha" ref={backupRef}>
         <h2>Záloha výsledkov</h2>
         <p>

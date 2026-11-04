@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useApp } from './AppContext';
 import { IconBook, IconChart, IconClock, IconHome, IconMore } from '../components/Icons';
@@ -20,13 +21,29 @@ const TABS = [
   { to: '/precvicovat', label: 'Precvičovať', icon: IconBook },
   { to: '/simulacia', label: 'Simulácia', icon: IconClock },
   { to: '/statistiky', label: 'Štatistiky', icon: IconChart },
-  { to: '/nastavenia', label: 'Viac', icon: IconMore },
+  { to: '/nastavenia', label: 'Nastavenia', icon: IconMore },
 ];
+
+/** Vzhľad: svetlý (predvolený), tmavý alebo podľa systému. Uloží sa aj do localStorage kvôli okamžitému použitiu pri štarte. */
+export function applyTheme(theme: 'light' | 'dark' | 'system') {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === 'dark' || (theme === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#000000' : '#f2f2f7');
+  try {
+    localStorage.setItem('simona-theme', theme);
+  } catch {
+    /* súkromný režim */
+  }
+}
 
 export function App() {
   const { ready, error, settings } = useApp();
   const location = useLocation();
   const inQuiz = location.pathname.startsWith('/test/');
+  useEffect(() => applyTheme(settings.theme ?? 'light'), [settings.theme]);
+  useEffect(() => {
+    if (!inQuiz) window.scrollTo(0, 0);
+  }, [location.pathname, inQuiz]);
 
   if (!ready) return <div className="main center muted" style={{ paddingTop: 80 }}>Načítavam…</div>;
   if (error) {
@@ -39,9 +56,22 @@ export function App() {
   if (!settings.onboarded) return <OnboardingPage />;
 
   return (
-    <div className="app">
+    <div className={`app ${inQuiz ? '' : 'with-sidebar'}`}>
       <OfflinePill />
+      {!inQuiz && (
+        <nav className="sidebar" aria-label="Hlavná navigácia">
+          <div className="brand">SIMONA<span>.</span></div>
+          {TABS.map((t) => (
+            <NavLink key={t.to} to={t.to} end={t.end} className={({ isActive }) => (isActive ? 'active' : '')}>
+              <t.icon aria-hidden="true" />
+              <span>{t.label}</span>
+            </NavLink>
+          ))}
+          <div className="side-foot xsmall muted">Príprava na prijímacie skúšky</div>
+        </nav>
+      )}
       <main className={`main ${inQuiz ? 'focus' : ''}`}>
+        <div className="page" key={location.pathname}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/precvicovat" element={<PracticePage />} />
@@ -56,9 +86,10 @@ export function App() {
           <Route path="/vysledok/:sessionId" element={<ResultPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </div>
       </main>
       {!inQuiz && (
-        <nav className="tabbar" aria-label="Hlavná navigácia">
+        <nav className="tabbar" aria-label="Navigácia">
           <div className="tabbar-inner">
             {TABS.map((t) => (
               <NavLink key={t.to} to={t.to} end={t.end} className={({ isActive }) => `tab ${isActive ? 'active' : ''}`}>

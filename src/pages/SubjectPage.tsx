@@ -40,7 +40,7 @@ export function SubjectPage() {
         <h1>{subject.name}</h1>
       </div>
 
-      <div className="card">
+      <div className="card tight">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', justifyContent: 'space-between' }}>
           <div>
             <div style={{ fontWeight: 600, marginBottom: 6 }}>Počet otázok v tréningu</div>
@@ -54,8 +54,8 @@ export function SubjectPage() {
         </div>
       </div>
 
-      <div className="card">
-        <h2>Témy</h2>
+      <div className="section-title">Tematické okruhy</div>
+      <div className="group">
         <ul className="list">
           {subject.topics.map((t) => {
             const qs = VERIFIED_QUESTIONS.filter((q) => q.topic === t.id);
@@ -65,8 +65,8 @@ export function SubjectPage() {
               <li className="list-item" key={t.id} style={{ flexWrap: 'wrap' }}>
                 <div className="grow" style={{ minWidth: 200 }}>
                   <div style={{ fontWeight: 600 }}>{t.name}</div>
-                  <div className="small muted">
-                    {qs.length} otázok · zvládnuté {mastered}
+                  <div className="xsmall muted">
+                    {qs.length} overených otázok · zvládnuté {mastered}
                     {st ? ` · úspešnosť ${Math.round(st.accuracy * 100)} % (${st.attempts} odpovedí)` : ' · ešte neprecvičené'}
                   </div>
                   <div style={{ maxWidth: 320, marginTop: 6 }}>

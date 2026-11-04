@@ -3,45 +3,45 @@
 ## Ako spustiť
 ```bash
 npm install
-npm test            # unit + dátové testy (Vitest)
 npm run typecheck   # TypeScript
+npm test            # unit, dátové, audit a hodnotenie odpovedí (Vitest)
 npm run build       # produkčný build
-npm run e2e         # end-to-end scenár (Playwright/Chromium, emulácia iPad gen 7) – vyžaduje build
+npm run e2e         # end-to-end scenár (Playwright/Chromium, emulácia iPadu) na serveri napodobňujúcom Vercel
 ```
 
-## Výsledky (3. 11. 2026)
+## Výsledky (4. 11. 2026, fáza 2)
 | Oblasť | Test | Výsledok |
 |---|---|---|
-| Build | `tsc -b && vite build` | **OK** |
-| Dáta | štruktúra, jedinečné/stabilné ID, duplicity, odkaz na učivo, správne odpovede, počty na tému a simuláciu | **OK** |
-| Dáta | nezávislý prepočet 73 číselných výsledkov | **OK** |
-| Logika | hodnotenie (single/multiple/text/čísla), Leitner, výber otázok, deterministickosť, simulácie | **OK** |
-| IndexedDB | priebežné ukladanie, obnovenie rozpracovaného testu, simulácia, hviezdičky, opätovné otvorenie DB | **OK** |
-| Zálohy | export → vymazanie → import, odmietnutie poškodenej/cudzej/novšej zálohy, pripomienka | **OK** |
-| E2E | 14 krokov scenára z kap. 20 (nižšie) | **14/14 OK** |
-
-Spolu: 102 unit/dátových testov OK.
+| TypeScript | `tsc -b` | **OK** |
+| Build | `vite build` (precache 15 súborov, 746 kB) | **OK** |
+| Databáza otázok | štruktúra, stabilné ID, duplicity, správne odpovede, audit pre všetky otázky, VERIFIED má dôkaz, žiadna vytvorená otázka nie je autentická | **OK** |
+| Matematika | nezávislý prepočet 73 číselných a 21 uzavretých úloh + prvočísla | **OK** |
+| Hodnotenie odpovedí | single/multiple/text/čísla | **OK** |
+| Logika | Leitner, výber otázok, simulácie iba z VERIFIED a z tém skúšky | **OK** |
+| IndexedDB a zálohy | ukladanie, obnovenie testu, export/import, odmietnutie poškodenej zálohy, kompatibilita s nastaveniami v1.0, režim neoverených otázok nemení opakovanie | **OK** |
+| Spolu | **133 testov** | **OK** |
+| E2E | 16 krokov (nižšie) | **16/16 OK**, bez JS chýb a porušení CSP |
 
 ### E2E scenár (`tests/e2e/run-e2e.mjs`)
-1. Onboarding a úvodná obrazovka ✔
-2. Tréning predmetu: odpovede, spätná väzba, vysvetlenia, hviezdička ✔
-3. Zatvorenie a opätovné otvorenie – pokrok zostal ✔
-4. Obnovenie rozpracovaného testu na správnej otázke ✔
-5. Simulácia: časomiera, bez riešení počas testu, odovzdanie, rozbor, označenie „Modelový test“ ✔
-6. Štatistiky ✔ · 7. Opakovanie chýb ✔ · 8. Označené otázky ✔
-9. Záloha do JSON ✔
-10. Strata dát (vymazanie IndexedDB) → obnova z uvítacej obrazovky aj z Nastavení ✔
-11. **Offline**: Service Worker, spustenie bez siete, test, uloženie, opätovné otvorenie ✔
-12. **Aktualizácia**: nový build → výzva „nová verzia“ → aktualizácia → výsledky zostali ✔
-13. Responzivita: telefón 390 px a iPad na šírku 1180 px bez vodorovného posunu ✔
+Server `scripts/vercel-like-server.mjs` uplatňuje pravidlá z `vercel.json` (súbory → SPA rewrite → hlavičky vrátane CSP).
+1. Onboarding · 2. tréning so spätnou väzbou a hviezdičkou · 3. zatvorenie/otvorenie – pokrok zostal · 4. obnovenie rozpracovaného
+testu na správnej otázke · 5. simulácia bez riešení, rozbor, „Modelový test“ · 6. štatistiky · 7. opakovanie chýb · 8. označené
+otázky · 9. záloha JSON · 10. vymazanie IndexedDB → obnova z uvítacej obrazovky aj z Nastavení · 11. **offline** (Service Worker):
+spustenie, test, uloženie, opätovné otvorenie · 12. **aktualizácia** na nový build so zachovaním výsledkov · 13. tmavý režim ·
+14. screenshoty hlavných obrazoviek (iPad 820×1180 na výšku, 1180×820 na šírku, tmavý režim) · 15.–16. responzivita bez vodorovného posunu.
 
-Snímky obrazovky sa ukladajú do `tests/e2e/screenshots/` (nie sú v gite).
+Vybrané screenshoty: `docs/screenshots/`.
+
+### Opravy nájdené testovaním vo fáze 2
+- Pri prechode na ďalšiu otázku sa obrazovka zmenila skôr, ako sa uložila pozícia – po okamžitom zatvorení aplikácie by sa
+  pokračovalo o otázku skôr. Opravené (najprv uložiť, potom zobraziť).
+- Nadpis „Zdroje“ v dialógu preberal farbu spätnej väzby.
 
 ## Manuálne overenie na fyzickom iPade (NOT TESTED)
-Testy bežali v Chromiu s emuláciou iPadu, nie v Safari/WebKit. Na skutočnom iPade treba overiť:
-- [ ] otvorenie v Safari a „Pridať na plochu“, spustenie z ikony (celá obrazovka, ikona, názov)
+Testy bežali v Chromiu s emuláciou iPadu, nie v Safari/WebKit:
+- [ ] Safari → Pridať na plochu, spustenie z ikony (celá obrazovka, bezpečné oblasti, status bar)
 - [ ] offline: režim Lietadlo → spustenie z plochy → test → zatvorenie → opätovné otvorenie
-- [ ] záloha: tlačidlo „Uložiť zálohu“ → zdieľací panel → Uložiť do Súborov; obnova výberom súboru
-- [ ] dotyk, veľkosť písma, klávesnica pri textových odpovediach (číselná klávesnica)
-- [ ] aktualizácia po novom nasadení (výzva sa zobrazí po otvorení aplikácie)
-- [ ] bezpečnostné hlavičky z `public/_headers` (CSP) na Cloudflare – overiť, že aplikácia funguje
+- [ ] záloha cez zdieľací panel → Uložiť do Súborov; obnova výberom súboru
+- [ ] virtuálna klávesnica pri textových odpovediach (pole sa posunie do viditeľnej časti, číselná klávesnica)
+- [ ] tmavý režim a „Znížiť pohyb“ v nastaveniach iPadOS
+- [ ] po nasadení na Vercel: hlavičky (CSP, cache) a výzva na aktualizáciu po novom nasadení
