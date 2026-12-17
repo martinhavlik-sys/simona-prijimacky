@@ -171,6 +171,32 @@ try {
   await page.getByRole('button', { name: /Precvičiť označené \(1\)/ }).waitFor();
   step('Moje označené otázky', true);
 
+  /* 8b. Testovanie 9 – oficiálny test s časomierou, kontrolou podľa kľúča a vyhodnotením */
+  await page.goto(BASE + '/testovanie9');
+  await page.getByRole('heading', { name: 'Testovanie 9' }).waitFor();
+  await page.screenshot({ path: `${SHOTS}/ui-vyska-t9.png`, fullPage: true });
+  await page.getByRole('link', { name: /2026 – matematika/ }).click();
+  await page.getByRole('button', { name: 'Začať' }).click();
+  await page.getByRole('button', { name: 'Úloha 1: neoznačené' }).waitFor();
+  for (let i = 1; i <= 30; i++) {
+    const b = page.getByRole('button', { name: new RegExp(`^Úloha ${i}: `) });
+    await b.click(); // → správne
+    if (i % 3 === 0) await b.click(); // každá tretia → nesprávne
+  }
+  await page.screenshot({ path: `${SHOTS}/ui-vyska-t9-kontrola.png`, fullPage: true });
+  await page.getByRole('button', { name: 'Uložiť výsledok' }).click();
+  await page.getByRole('button', { name: 'Uložiť', exact: true }).click();
+  await page.getByText('Posledný výsledok').waitFor();
+  const t9pct = await page.locator('.result-score').first().innerText();
+  assert(t9pct.includes('66,7'), 'nesprávne vyhodnotenie T9: ' + t9pct);
+  await page.getByText('SZŠ Záhradnícka').first().waitFor();
+  await page.screenshot({ path: `${SHOTS}/ui-vyska-t9-vysledok.png`, fullPage: true });
+  await page.reload();
+  await page.getByText('Posledný výsledok').waitFor();
+  await page.getByRole('button', { name: 'Precvičiť' }).first().click();
+  await page.locator('.question-text').waitFor();
+  step('Testovanie 9: časomiera, kontrola podľa kľúča, vyhodnotenie 20/30, uloženie, odporúčané témy', true, t9pct);
+
   /* 9. záloha */
   await page.goto(BASE + '/nastavenia');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Uložiť zálohu/ }).click()]);

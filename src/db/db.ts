@@ -9,7 +9,7 @@ import type { SrsState } from '../lib/srs';
 import type { SubjectId } from '../data/types';
 
 export const DB_NAME = 'simona';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 /** 'unverified' = režim neoverených otázok – nezapočítava sa do pripravenosti ani opakovania */
 export type SessionMode = 'training' | 'daily' | 'simulation' | 'review' | 'starred' | 'unverified';
@@ -94,12 +94,27 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'light',
 };
 
+/** Výsledok oficiálneho testu T9, ktorý žiačka riešila podľa PDF a skontrolovala podľa kľúča NIVAM. */
+export type T9Result = {
+  id: string;
+  testId: string;
+  status: 'in-progress' | 'finished';
+  createdAt: number;
+  updatedAt: number;
+  finishedAt?: number;
+  /** odpracovaný čas v sekundách (časomiera sa počas zatvorenej aplikácie nepočíta) */
+  elapsedSec: number;
+  /** stav každej úlohy: 'ok' správne, 'bad' nesprávne/nevyriešené, null zatiaľ neoznačené */
+  marks: ('ok' | 'bad' | null)[];
+};
+
 export interface SimonaDB extends DBSchema {
   kv: { key: string; value: unknown };
   sessions: { key: string; value: Session; indexes: { byStatus: string; byUpdated: number } };
   attempts: { key: string; value: Attempt; indexes: { byQuestion: string; bySession: string; byTime: number } };
   srs: { key: string; value: SrsState };
   starred: { key: string; value: Starred };
+  t9Results: { key: string; value: T9Result; indexes: { byTest: string } };
 }
 
 let dbPromise: Promise<IDBPDatabase<SimonaDB>> | null = null;
@@ -120,6 +135,11 @@ export function getDb(): Promise<IDBPDatabase<SimonaDB>> {
           attempts.createIndex('byTime', 'answeredAt');
           db.createObjectStore('srs', { keyPath: 'questionId' });
           db.createObjectStore('starred', { keyPath: 'questionId' });
+        }
+        if (oldVersion < 2) {
+          // verzia 2 (12/2026): výsledky oficiálnych testov Testovania 9 – iba pridanie, existujúce dáta sa nemenia
+          const t9 = db.createObjectStore('t9Results', { keyPath: 'id' });
+          t9.createIndex('byTest', 'testId');
         }
       },
       blocking() {

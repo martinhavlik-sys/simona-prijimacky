@@ -1,5 +1,13 @@
 # PROJECT_STATUS – SIMONA
 
+## Novinka 17. 12. 2026 – časť Testovanie 9
+- Nová obrazovka **Testovanie 9** (navigácia): odpočet do T9 2027 (17. 3. 2027), oficiálne testy NIVAM 2023–2026 (MAT, SJL) – DONE
+- Test sa rieši v PDF od NIVAM, aplikácia meria čas (90/70 min), žiačka odklikne správne úlohy podľa oficiálneho kľúča, aplikácia vyhodnotí: úspešnosť, celoslovenský priemer (2025, 2026), podmienka 80 % (SZŠ Strečnianska), body pre SZŠ Záhradnícka, témy na precvičenie podľa chybných úloh (orientačné zaradenie 2025, 2026) – DONE
+- Úlohy ani kľúče sa nekopírujú (autorské práva NIVAM), stránka monitor9.zones.sk je chránená proti automatickému prístupu – použité oficiálne PDF NIVAM
+- Úložisko verzia 2 (nový store `t9Results`, migrácia bez zásahu do starých dát), zálohy obsahujú výsledky T9, staršie zálohy sú kompatibilné – DONE, otestované
+- Opravená chyba: ukončený pokus T9 sa po zastavení časomiery prepisoval späť na rozpracovaný
+- Testy: 138 unit/dátových OK, e2e 17/17 OK
+
 Posledná aktualizácia: 4. 11. 2026 · Vetva: `claude/simona-app-development-ddiun8` (main nedotknutá) · Verzia 1.0.0 · Databáza otázok 2026.11.2
 
 ## Aktuálna fáza

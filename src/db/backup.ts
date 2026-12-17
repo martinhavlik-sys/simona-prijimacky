@@ -22,7 +22,7 @@ export type BackupFile = {
   appVersion: string;
   questionBankVersion: string;
   exportedAt: string;
-  counts: { sessions: number; attempts: number; srs: number; starred: number };
+  counts: { sessions: number; attempts: number; srs: number; starred: number; t9Results?: number };
   checksum: string;
   data: AllData;
 };
@@ -57,6 +57,7 @@ export async function createBackup(now = new Date()): Promise<BackupFile> {
       attempts: data.attempts.length,
       srs: data.srs.length,
       starred: data.starred.length,
+      t9Results: data.t9Results?.length ?? 0,
     },
     checksum: await checksumOf(data),
     data,
@@ -95,7 +96,7 @@ export async function validateBackup(text: string): Promise<ValidationResult> {
     return { ok: false, error: 'Záloha používa novšiu verziu úložiska. Najprv aplikáciu aktualizuj.' };
   }
   const d = b.data as Partial<AllData> | undefined;
-  if (!d || !isArr(d.sessions) || !isArr(d.attempts) || !isArr(d.srs) || !isArr(d.starred) || typeof d.settings !== 'object') {
+  if (!d || !isArr(d.sessions) || !isArr(d.attempts) || !isArr(d.srs) || !isArr(d.starred) || typeof d.settings !== 'object' || (d.t9Results !== undefined && !isArr(d.t9Results))) {
     return { ok: false, error: 'Záloha je neúplná alebo poškodená (chýbajú údaje).' };
   }
   const expected = await checksumOf(d as AllData);

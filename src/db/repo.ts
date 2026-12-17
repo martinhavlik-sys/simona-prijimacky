@@ -1,4 +1,4 @@
-import { getDb, DEFAULT_SETTINGS, type Attempt, type Session, type Settings, type Starred } from './db';
+import { getDb, DEFAULT_SETTINGS, type Attempt, type Session, type Settings, type Starred, type T9Result } from './db';
 import { updateSrs, type SrsState } from '../lib/srs';
 import { isAnswerCorrect } from '../lib/scoring';
 import { newId } from '../lib/random';
@@ -183,44 +183,69 @@ export async function toggleStar(questionId: string): Promise<boolean> {
 
 /* ---------- celé dáta (zálohy) ---------- */
 
+/* ---------- Testovanie 9 ---------- */
+
+export async function listT9Results(): Promise<T9Result[]> {
+  const db = await getDb();
+  const all = await db.getAll('t9Results');
+  return all.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+export async function saveT9Result(r: T9Result): Promise<T9Result> {
+  const db = await getDb();
+  const next = { ...r, updatedAt: Date.now() };
+  await db.put('t9Results', next);
+  return next;
+}
+
+export async function deleteT9Result(id: string): Promise<void> {
+  const db = await getDb();
+  await db.delete('t9Results', id);
+}
+
 export type AllData = {
   settings: Settings;
   sessions: Session[];
   attempts: Attempt[];
   srs: SrsState[];
   starred: Starred[];
+  /** od verzie úložiska 2; staršie zálohy ho nemajú */
+  t9Results?: T9Result[];
 };
 
 export async function readAllData(): Promise<AllData> {
   const db = await getDb();
-  const [settings, sessions, attempts, srs, starred] = await Promise.all([
+  const [settings, sessions, attempts, srs, starred, t9Results] = await Promise.all([
     getSettings(),
     db.getAll('sessions'),
     db.getAll('attempts'),
     db.getAll('srs'),
     db.getAll('starred'),
+    db.getAll('t9Results'),
   ]);
-  return { settings, sessions, attempts, srs, starred };
+  return { settings, sessions, attempts, srs, starred, t9Results };
 }
 
 /** Nahradí všetky lokálne dáta (po potvrdení používateľom). Atomicky v jednej transakcii. */
 export async function replaceAllData(data: AllData): Promise<void> {
   const db = await getDb();
-  const tx = db.transaction(['kv', 'sessions', 'attempts', 'srs', 'starred'], 'readwrite');
+  const tx = db.transaction(['kv', 'sessions', 'attempts', 'srs', 'starred', 't9Results'], 'readwrite');
   await Promise.all([
     tx.objectStore('sessions').clear(),
     tx.objectStore('attempts').clear(),
     tx.objectStore('srs').clear(),
     tx.objectStore('starred').clear(),
+    tx.objectStore('t9Results').clear(),
   ]);
   await tx.objectStore('kv').put({ ...DEFAULT_SETTINGS, ...data.settings }, 'settings');
   for (const s of data.sessions) await tx.objectStore('sessions').put(s);
   for (const a of data.attempts) await tx.objectStore('attempts').put(a);
   for (const s of data.srs) await tx.objectStore('srs').put(s);
   for (const s of data.starred) await tx.objectStore('starred').put(s);
+  for (const r of data.t9Results ?? []) await tx.objectStore('t9Results').put(r);
   await tx.done;
 }
 
 export async function clearAllData(): Promise<void> {
-  await replaceAllData({ settings: { ...DEFAULT_SETTINGS }, sessions: [], attempts: [], srs: [], starred: [] });
+  await replaceAllData({ settings: { ...DEFAULT_SETTINGS }, sessions: [], attempts: [], srs: [], starred: [], t9Results: [] });
 }

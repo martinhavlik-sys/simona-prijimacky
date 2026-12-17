@@ -362,6 +362,11 @@ p { margin: 0 0 0.75em; }
 .qnav button { min-height: 44px; border-radius: 10px; border: 0; background: var(--surface-2); font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
 .qnav button.answered { background: var(--accent-tint); color: var(--accent-text); }
 .qnav button.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+.t9-grid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+.t9-grid button { min-height: 52px; font-size: 17px; }
+.qnav button.t9-ok { background: var(--ok); color: #fff; }
+.qnav button.t9-bad { background: var(--bad); color: #fff; }
+@media (max-width: 420px) { .tab span { font-size: 10px; } }
 .source-link { font-size: 14px; color: var(--muted); }
 
 /* ---------- formuláre ---------- */

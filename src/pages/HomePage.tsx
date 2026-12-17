@@ -10,7 +10,8 @@ import { isProblem, MASTERED_BOX } from '../lib/srs';
 import { percent } from '../lib/scoring';
 import { sessionResult, streakDays, topicStats, weakTopics } from '../lib/stats';
 import { Progress, Ring } from '../components/Charts';
-import { IconBook, IconChevron, IconClock, IconRepeat, IconStar } from '../components/Icons';
+import { IconBook, IconChevron, IconClipboard, IconClock, IconRepeat, IconStar } from '../components/Icons';
+import { daysUntil, T9_DATE } from '../data/t9';
 
 function greeting(name: string) {
   const h = new Date().getHours();
@@ -179,6 +180,11 @@ export function HomePage() {
         <Link className="action-card" to="/simulacia">
           <span className="icon" style={{ background: 'var(--mint-tint)', color: 'var(--mint)' }}><IconClock /></span>
           <span><div className="title">Simulácia prijímačiek</div><div className="sub">Test na čas bez nápovedy</div></span>
+          <IconChevron className="chev" width={20} />
+        </Link>
+        <Link className="action-card" to="/testovanie9">
+          <span className="icon" style={{ background: 'var(--ok-tint)', color: 'var(--ok)' }}><IconClipboard /></span>
+          <span><div className="title">Testovanie 9</div><div className="sub">Oficiálne testy · {Math.max(0, daysUntil(T9_DATE))} dní do T9</div></span>
           <IconChevron className="chev" width={20} />
         </Link>
         <Link className="action-card" to="/opakovanie">

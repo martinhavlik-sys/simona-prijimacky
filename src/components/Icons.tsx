@@ -18,3 +18,5 @@ export const IconCheck = (p: P) => (<svg {...base} {...p}><path d="m5 12 5 5L20 
 export const IconX = (p: P) => (<svg {...base} {...p}><path d="M6 6l12 12M18 6 6 18" /></svg>);
 export const IconSave = (p: P) => (<svg {...base} {...p}><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>);
 export const IconFlag = (p: P) => (<svg {...base} {...p}><path d="M4 22V4" /><path d="M4 4h12l-2 4 2 4H4" /></svg>);
+export const IconClipboard = (p: P) => (<svg {...base} {...p}><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1" /><path d="m9 13 2 2 4-4" /></svg>);
+export const IconExternal = (p: P) => (<svg {...base} {...p}><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>);

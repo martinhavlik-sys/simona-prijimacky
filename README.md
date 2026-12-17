@@ -11,6 +11,7 @@ funguje aj bez internetu, všetky výsledky sú uložené len v zariadení.
 - **Precvičovanie** predmetu alebo témy s okamžitou spätnou väzbou a vysvetlením.
 - **Simulácia prijímačiek** na čas bez nápovedy, s bodovaním a podrobným rozborom (zatiaľ **modelové** testy).
 - **Opakovanie chýb** (deterministický Leitnerov systém), **hviezdičky**, **štatistiky** s grafmi.
+- **Testovanie 9** – oficiálne testy NIVAM 2023–2026 s časomierou, kontrolou podľa kľúča, porovnaním s priemerom SR, bodmi pre školy a odporúčaním tém (úlohy sa otvárajú z NIVAM, aplikácia ich nekopíruje).
 - **Záloha a obnova** výsledkov do súboru JSON, pripomienka zálohy.
 - Databáza: **446 originálnych otázok** (slovenčina 130, biológia 181, matematika 93, jazykové predpoklady 42), z toho
   **286 overených podľa zdroja** (citát z dôveryhodného zdroja alebo nezávislý výpočet) – iba tie sa používajú v predvolenom

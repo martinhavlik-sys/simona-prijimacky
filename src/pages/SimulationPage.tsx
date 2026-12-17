@@ -6,6 +6,7 @@ import { SCHOOLS, T9_RESOURCES } from '../data/schools';
 import { subjectName } from '../data/subjects';
 import type { School, SimulationConfig } from '../data/types';
 import { ConfirmDialog } from '../components/Dialog';
+import { IconChevron, IconClipboard } from '../components/Icons';
 import { percent } from '../lib/scoring';
 import { sessionResult } from '../lib/stats';
 
@@ -106,7 +107,13 @@ export function SimulationPage() {
         );
       })}
 
-      <div className="section-title">Oficiálne testy Testovania 9 (externé odkazy)</div>
+      <div className="section-title">Testovanie 9</div>
+      <Link className="action-card" to="/testovanie9" style={{ marginBottom: 16 }}>
+        <span className="icon" style={{ background: 'var(--ok-tint)', color: 'var(--ok)' }}><IconClipboard /></span>
+        <span><div className="title">Oficiálne testy T9 2023–2026 s časomierou a vyhodnotením</div><div className="sub">Riešiš PDF od NIVAM, kontroluješ podľa kľúča, aplikácia vyhodnotí</div></span>
+        <IconChevron className="chev" width={20} />
+      </Link>
+      <div className="section-title">Odkazy NIVAM</div>
       <div className="card">
         <p className="small secondary-text">
           Výsledok Testovania 9 sa započítava na SZŠ Záhradnícka a na SZŠ Strečnianska umožňuje prijatie bez skúšky (aspoň 80 %). Oficiálne

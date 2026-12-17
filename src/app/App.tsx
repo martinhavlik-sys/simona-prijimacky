@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useApp } from './AppContext';
-import { IconBook, IconChart, IconClock, IconHome, IconMore } from '../components/Icons';
+import { IconBook, IconChart, IconClipboard, IconClock, IconHome, IconMore } from '../components/Icons';
 import { UpdateBanner, OfflinePill } from '../components/UpdateBanner';
 import { HomePage } from '../pages/HomePage';
 import { PracticePage } from '../pages/PracticePage';
@@ -15,11 +15,14 @@ import { StatsPage } from '../pages/StatsPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { OnboardingPage } from '../pages/OnboardingPage';
 import { HistoryPage } from '../pages/HistoryPage';
+import { T9Page } from '../pages/T9Page';
+import { T9TestPage } from '../pages/T9TestPage';
 
 const TABS = [
   { to: '/', label: 'Domov', icon: IconHome, end: true },
   { to: '/precvicovat', label: 'Precvičovať', icon: IconBook },
   { to: '/simulacia', label: 'Simulácia', icon: IconClock },
+  { to: '/testovanie9', label: 'Testovanie 9', icon: IconClipboard },
   { to: '/statistiky', label: 'Štatistiky', icon: IconChart },
   { to: '/nastavenia', label: 'Nastavenia', icon: IconMore },
 ];
@@ -81,6 +84,8 @@ export function App() {
           <Route path="/oznacene" element={<StarredPage />} />
           <Route path="/statistiky" element={<StatsPage />} />
           <Route path="/historia" element={<HistoryPage />} />
+          <Route path="/testovanie9" element={<T9Page />} />
+          <Route path="/testovanie9/:testId" element={<T9TestPage />} />
           <Route path="/nastavenia" element={<SettingsPage />} />
           <Route path="/test/:sessionId" element={<QuizPage />} />
           <Route path="/vysledok/:sessionId" element={<ResultPage />} />
